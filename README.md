@@ -2693,6 +2693,7 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 - [Google Engineering Practices Documentation](https://google.github.io/eng-practices/)
 - [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
 - [System Design Primer](https://github.com/donnemartin/system-design-primer)
+- [Grokking System Design](https://github.com/design-gurus/grokking-system-design)
 - [The Twelve-Factor App](https://12factor.net/)
 - [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 - [MDN Web APIs](https://developer.mozilla.org/en-US/docs/Web/API)
