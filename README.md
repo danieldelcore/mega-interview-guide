@@ -188,6 +188,7 @@ Practice building a searchable list, paginated table, or accessible modal in a s
 - [NeetCode problem roadmap](https://neetcode.io/roadmap)
 - [Project Euler](https://projecteuler.net/)
 - [PracHub](https://prachub.com)
+- [Nyrion: AI-assisted coding interview practice](https://nyrion.ai)
 
 ## Videos
 
