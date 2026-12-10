@@ -28,11 +28,19 @@
   },
   "homepage": "https://github.com/danieldelcore/mega-interview-guide#readme",
   "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@precursor/collapsible": "0.1.0",
+    "@precursor/divider": "0.1.0",
+    "@precursor/stack": "1.0.0",
+    "@precursor/text": "1.0.0",
     "fs-extra": "^9.1.0",
     "highlight.js": "^10.7.2",
     "husky": "^4.2.5",
     "markdown-toc": "^1.2.0",
-    "marked": "^2.0.3"
+    "marked": "^2.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "husky": {
     "hooks": {
