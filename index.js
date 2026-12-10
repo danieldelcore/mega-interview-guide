@@ -3,12 +3,7 @@ const marked = require("marked");
 const highlights = require("highlight.js");
 
 async function main() {
-  if (fs.existsSync("build")) {
-    await fs.rmdir("build", { recursive: true });
-  }
-
-  await fs.mkdir("build");
-  await fs.copy("./assets", "./build/assets");
+  await fs.emptyDir("build");
   await fs.copy("./assets", "./build/assets");
   await fs.copyFile("index.html", "./build/index.html");
 

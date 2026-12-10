@@ -20,6 +20,7 @@
   * [Practice with Deliberate Feedback](#practice-with-deliberate-feedback)
   * [Build Your Interview Narrative](#build-your-interview-narrative)
   * [Day-before Checklist](#day-before-checklist)
+  * [Frontend Coding Rounds](#frontend-coding-rounds)
 - [Resources](#resources)
   * [Suggested reading](#suggested-reading)
   * [Videos](#videos)
@@ -27,6 +28,7 @@
 - [Computer Science](#computer-science)
   * [Data Structures](#data-structures)
   * [Algorithms](#algorithms)
+  * [Problem-Solving Patterns](#problem-solving-patterns)
   * [Complexity](#complexity)
 - [JavaScript + Web APIs](#javascript--web-apis)
   * [Prototypal Inheritance](#prototypal-inheritance)
@@ -35,6 +37,7 @@
   * [Event bubbling](#event-bubbling)
   * [Apply, call, and bind](#apply-call-and-bind)
   * [Hoisting](#hoisting)
+  * [Currying and Partial Application](#currying-and-partial-application)
   * [Var, Let & Const](#var-let--const)
   * [Arrow Functions](#arrow-functions)
   * [Generator Functions](#generator-functions)
@@ -42,6 +45,8 @@
   * [Virtual DOM](#virtual-dom)
   * [Shadow DOM](#shadow-dom)
   * [Async / Await](#async--await)
+  * [The Event Loop and Promise Combinators](#the-event-loop-and-promise-combinators)
+  * [HTTP and Fetch](#http-and-fetch)
   * [Web Workers](#web-workers)
   * [Service Workers](#service-workers)
   * [Miscellaneous](#miscellaneous)
@@ -59,9 +64,24 @@
   * [Flexbox](#flexbox)
   * [Transforms](#transforms)
   * [Accessibility](#accessibility)
+  * [Grid, Cascade, and Responsive Layout](#grid-cascade-and-responsive-layout)
+  * [Browser Rendering and Performance](#browser-rendering-and-performance)
+- [TypeScript and React](#typescript-and-react)
+  * [TypeScript at Runtime Boundaries](#typescript-at-runtime-boundaries)
+  * [State, Effects, and Forms](#state-effects-and-forms)
+  * [Rendering and Hydration](#rendering-and-hydration)
+- [Testing and Debugging](#testing-and-debugging)
+  * [Choose Tests by Failure Mode](#choose-tests-by-failure-mode)
+  * [Debug an Unfamiliar Codebase](#debug-an-unfamiliar-codebase)
 - [System Design](#system-design)
+  * [Frontend System Design Walkthrough](#frontend-system-design-walkthrough)
 - [Behavioral Interviews](#behavioral-interviews)
 - [Take-home Assignments](#take-home-assignments)
+- [AI-Assisted Coding](#ai-assisted-coding)
+  * [Interview and Take-home Rules](#interview-and-take-home-rules)
+  * [Give the Agent a Verifiable Task](#give-the-agent-a-verifiable-task)
+  * [Practice Exercise](#practice-exercise)
+  * [If the Role Includes AI Features](#if-the-role-includes-ai-features)
 - [Compensation + Offer Evaluation](#compensation--offer-evaluation)
 - [Questions](#questions)
 - [References](#references)
@@ -70,7 +90,7 @@
 
 # How to Prepare
 
-Interview prep works best when you treat it like a short training block, not random practice.
+Start with the rounds you expect. For frontend roles, practice building and debugging a small UI alongside algorithms. For senior roles, spend more time on design tradeoffs, cross-team decisions, and how you measured outcomes.
 
 ## Know the Interview Loop
 
@@ -83,16 +103,16 @@ Most software interview loops include some combination of:
 - Behavioral rounds (collaboration, conflict, impact)
 - Final panel / bar raiser
 
-Prep becomes easier once you map **which rounds** are likely for your target role.
+Ask the recruiter what you’ll build or discuss, which tools you can use, how long each round lasts, and what interviewers evaluate. For frontend roles, practice at least one UI implementation under those conditions.
 
 ## Create a Study Plan
 
-A practical 4-week plan:
+Use this four-week plan as a starting point.
 
-- **Week 1**: Arrays/strings/hash maps + foundational behavioral stories
-- **Week 2**: Trees/graphs/recursion + mock interview #1
-- **Week 3**: Dynamic programming + system design fundamentals
-- **Week 4**: Mixed mocks, weak-area review, company-specific prep
+- **Week 1** · Practice arrays, strings, and hash maps. Draft three behavioral stories.
+- **Week 2** · Trees, graphs, and recursion. Build and keyboard-test a small interactive component.
+- **Week 3** · Practice a coding pattern you keep missing. Do a frontend system design mock and debug one asynchronous UI bug.
+- **Week 4** · Mix mock rounds, revisit weak areas, and prepare for the company’s interview format.
 
 Timebox daily sessions:
 
@@ -135,7 +155,16 @@ Keep each story to ~2 minutes, with measurable outcomes.
 - Re-read your resume and project details.
 - Prepare thoughtful interviewer questions.
 - Verify your coding environment, camera, mic, and internet.
-- Sleep enough; performance drops sharply with fatigue.
+- Check the allowed tools, including AI-assisted autocomplete, before opening the interview editor.
+
+## Frontend Coding Rounds
+
+Practice building a searchable list, paginated table, or accessible modal in a small starter project. Budget time for running the result and showing how it handles edge cases.
+
+1. Clarify expected interactions, browser support, accessibility, dependencies, and whether data is local or remote.
+2. Ship one working path. Choose semantic elements and make state transitions visible.
+3. Exercise keyboard navigation, slow responses, loading, empty results, failures, and repeated actions as relevant.
+4. Explain what you would test or improve with more time. If you get stuck, show the smallest reproduction and state your next hypothesis.
 
 # Resources
 
@@ -177,11 +206,16 @@ Keep each story to ~2 minutes, with measurable outcomes.
 
 ## Data Structures
 
-Data structures can implement one or more particular abstract data types (ADT), which specify the operations that can be performed on a data structure and the computational complexity of those operations. In comparison, a data structure is a concrete implementation of the specification provided by an ADT.
+An abstract data type (ADT) describes the operations and behavior of a collection. A data structure is a concrete implementation. For example, a FIFO queue can use a ring buffer or a linked list. The implementation determines the time and space costs.
 
-Different kinds of data structures are suited to different kinds of applications, and some are highly specialised to specific tasks. For example, relational databases commonly use B-tree indexes for data retrieval, while compiler implementations usually use hash tables to look up identifiers.
-
-Data structures provide a means to manage large amounts of data efficiently for uses such as large databases and internet indexing services. Usually, efficient data structures are key to designing efficient algorithms. Some formal design methods and programming languages emphasise data structures, rather than algorithms, as the key organising factor in software design. Data structures can be used to organise the storage and retrieval of information stored in both main memory and secondary memory.
+| Structure | Typical uses | Cost to remember |
+| --- | --- | --- |
+| Dynamic array | Indexed access, appending | O(1) access and amortized O(1) append. Middle insertion or removal takes O(n). |
+| Linked list | Inserting or removing after a known node | O(1) with the necessary node references. Finding a node by index takes O(n). |
+| Hash table | Lookup by key, frequency counts | Expected O(1) lookup with a good hash distribution and controlled load. Collisions can degrade it to O(n). |
+| Balanced search tree | Ordered keys, range queries | O(log n) lookup, insertion, and deletion. |
+| Binary heap | Repeatedly extracting the highest or lowest priority | O(1) peek and O(log n) insert or extract. |
+| Deque | Adding and removing from both ends | O(1) operations at either end with a linked deque, or amortized O(1) with a resizable ring buffer. |
 
 ### Lists
 
@@ -229,139 +263,74 @@ var i = queue.shift(); // queue is now [5]
 alert(i); // displays 2
 ```
 
+This array example favors simplicity. Removing the front with `shift()` can take O(n). Use a ring buffer or a queue with a head index for efficient repeated dequeues. With a head index, clear consumed entries and compact periodically if the queue is long-lived.
+
 ### Priority Queue
 
-Priority Queue is similar to queue where we insert an element from the back and remove an element from front, but with a one difference that the logical order of elements in the priority queue depends on the priority of the elements. The element with highest priority will be moved to the front of the queue and one with lowest priority will move to the back of the queue. Thus it is possible that when you enqueue an element at the back in the queue, it can move to front because of its highest priority.
+A priority queue removes the item with the highest or lowest priority. Specify a tie-breaker if equal-priority items must come out in insertion order. An unsorted array gives amortized O(1) insertion and O(n) extraction. A binary heap gives O(log n) insertion and extraction, O(1) peek, and O(n) storage.
 
-Let’s say we have an array of 5 elements : {4, 8, 1, 7, 3} and we have to insert all the elements in the max-priority queue.
-
-- First as the priority queue is empty, so 4 will be inserted initially.
-- Now when 8 will be inserted it will moved to front as 8 is greater than 4.
-- While inserting 1, as it is the current minimum element in the priority queue, it will remain in the back of priority queue.
-- Now 7 will be inserted between 8 and 4 as 7 is smaller than 8.
-- Now 3 will be inserted before 1 as it is the 2nd minimum element in the priority queue.
-
-**Naive Approach:**
-Suppose we have N elements and we have to insert these elements in the priority queue. We can use list and can insert elements in O(N) time and can sort them to maintain a priority queue in O(N logN ) time.
-
-**Efficient Approach:**
-We can use **heaps to implement the priority queue**. It will take O(log N) time to insert and delete each element in the priority queue.
-
-Based on heap structure, priority queue also has two types max-priority queue and min-priority queue.
-
-Example Implementation:
+This max-priority queue stores numbers in a binary heap. Every parent is at least as large as either child. In a zero-indexed array, the children of index `i` are at `2 * i + 1` and `2 * i + 2`.
 
 ```javascript
-class MaxHeap {
+class MaxPriorityQueue {
   constructor() {
-    this._heap = [];
+    this.heap = [];
   }
 
-  _getParent(index) {
-    return this._heap[(index - 1) / 2];
+  peek() {
+    return this.heap[0];
   }
 
-  _getLeftChild(parentIndex) {
-    return this._heap[2 * parentIndex + 1];
-  }
+  enqueue(value) {
+    const heap = this.heap;
+    let index = heap.push(value) - 1;
 
-  _getRightChild(parentIndex) {
-    return this._heap[2 * parentIndex + 2];
-  }
-
-  _bubbleUp(index) {
-    const parentIndex = (index - 1) / 2;
-
-    if (parentIndex === 0) return;
-
-    if (this._getParent(index) < this._heap[index]) {
-      this._swap(parentIndex, index);
-      this._bubbleUp(parentIndex);
+    while (index > 0) {
+      const parent = Math.floor((index - 1) / 2);
+      if (heap[parent] >= heap[index]) break;
+      [heap[parent], heap[index]] = [heap[index], heap[parent]];
+      index = parent;
     }
   }
 
-  _sinkDown(index) {
-    const rightChildIndex = 2 * parentIndex + 2;
+  dequeue() {
+    const heap = this.heap;
+    if (heap.length === 0) return undefined;
 
-    if (this._getRightChild(index) > this._heap.length) {
-      return;
+    const max = heap[0];
+    const last = heap.pop();
+    if (heap.length === 0) return max;
+    heap[0] = last;
+
+    let index = 0;
+    while (2 * index + 1 < heap.length) {
+      const left = 2 * index + 1;
+      const right = left + 1;
+      const largerChild = right < heap.length && heap[right] > heap[left]
+        ? right
+        : left;
+
+      if (heap[index] >= heap[largerChild]) break;
+      [heap[index], heap[largerChild]] = [heap[largerChild], heap[index]];
+      index = largerChild;
     }
-
-    if (this._getRightChild(index) > this._heap[index]) {
-      this._swap(index, rightChildIndex);
-      this._sinkDown(rightChildIndex);
-    }
-  }
-
-  _swap(indexOne, indexTwo) {
-    const temp = this._heap[indexOne];
-    this._heap[indexOne] = this._heap[indexTwo];
-    this._heap[indexTwo] = temp;
-  }
-
-  push(value) {
-    this._heap.push(value);
-
-    // Insert an element to the end of the heap
-    // If it's parent is smaller (max heap) or larger (min heap) It means we have
-    // a heap violation. We should swap the child (newly added value)
-    // with the parent until we restore the heap property
-    this._bubbleUp(this.heap.length);
-  }
-
-  pop() {
-    // Remove the first element in the heap. Swap the last element in the heap to the front.
-    // Sink down swapping with the right child until a position is found
-    const max = this._heap.shift();
-    this._swap(0, this._heap.length);
-    this._heap.pop();
-    this._sinkDown();
 
     return max;
   }
-
-  peek() {
-    this._heap[0];
-  }
 }
 
-class PriorityQueue {
-  // NOTE: Passing your heap implementation will
-  // allow you to switch from min to max heap with ease
-  constructor(heap) {
-    this._heap = heap;
-  }
-  enqueue(value) {
-    this._heap.push(value);
-  }
-  dequeue() {
-    this._heap.pop(value);
-  }
-  peek() {
-    this._heap.peek();
-  }
-}
-
-const priorityQueue = new PriorityQueue(new MaxHeap());
+const queue = new MaxPriorityQueue();
+for (const value of [4, 8, 1, 7, 3]) queue.enqueue(value);
+console.log(queue.peek()); // 8
+console.log(queue.dequeue()); // 8
+console.log(queue.peek()); // 7
 ```
 
 ### Hash Tables
 
-A **hash table** (**hash map**) is a data structure which implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.
+A **hash table** maps keys to values. It hashes each key, maps the hash to a bucket index, and compares keys to resolve collisions. Separate chaining keeps colliding entries in a bucket. Open addressing probes other slots. Resizing keeps the load factor manageable and can make a single insertion expensive even when the amortized cost is low.
 
-Ideally, the hash function will assign each key to a unique bucket, but most hash table designs employ an imperfect hash function, which might cause hash _collisions_ where the hash function generates the same index for more than one key. Such collisions must be accommodated in some way.
-
-In a well-dimensioned hash table, the average cost (number of instructions) for each lookup is independent of the number of elements stored in the table. Many hash table designs also allow arbitrary insertions and deletions of key-value pairs, at constant average cost per operation.
-
-In many situations, **hash tables turn out to be more efficient than search trees or any other table lookup structure.** For this reason, **they are widely used in many kinds of computer software, particularly for associative arrays, database indexing, caches, and sets**.
-
-#### Hash functions
-
-All a hash function does is turn a value into an array index. The hash function in turn is composed of two parts.
-
-The first part, the _hash code_, takes a value and returns an integer. A function that always returned zero would be a hash coding function, but it would be a terrible one. More terrible ones include adding the ASCII values of a string together, multiplying the digits of a number, etc. A good hashing function minimizes the chance of a hash collision; a hash collision is when two distinct values have the same hash code. Good hashing functions, like SHA-256, have extremely small probabilities of hash collisions. I've heard that it's much more likely that a giant asteroid will impact the earth than a collision of SHA-256 ever happening in the wild. The second part of hash functions is the _compression mapping_. All this does is maps the integer to an array index using the modulus operator and the length of the underlying array.
-
-A good hash function should be extremely fast to compute. Cryptographic-strength has functions often are relatively slow to compute, so faster ones are used that have higher collision rates. So how do we manage collisions?
+A good hash function for a table distributes keys well and computes quickly. Cryptographic hashing serves a different purpose and is usually unnecessary for an ordinary table. Identical hashes or bucket indices still require key comparison.
 
 ### Graphs
 
@@ -405,7 +374,7 @@ In computing, binary trees are seldom used solely for their structure. Much more
 
 **Binary Search Trees (BST)**, are a particular type of data structure. They allow fast lookup, addition and removal of items, and can be used to implement either dynamic sets of items, or lookup tables that allow finding an item by its key (e.g., finding the phone number of a person by name).
 
-**Binary search trees keep their keys in sorted order**, so that lookup and other operations can use the principle of **binary search**: when looking for a key in a tree (or a place to insert a new key), they traverse the tree from root to leaf, making comparisons to keys stored in the nodes of the tree and deciding, based on the comparison, to continue searching in the left or right subtrees. On average, this means that each comparison allows the operations to skip about half of the tree, so that each lookup, insertion or deletion takes time proportional to the logarithm of the number of items stored in the tree. This is much better than the linear time required to find items by key in an (unsorted) array, but slower than the corresponding operations on hash tables.
+In a BST with distinct keys, every key in the left subtree is smaller than the node's key, and every key in the right subtree is larger. In-order traversal therefore yields keys in sorted order. Lookup, insertion, and deletion take O(h) time for tree height h. A balanced BST has O(log n) height, while sorted insertions into a plain BST can produce a chain with O(n) height. Agree on a policy for duplicate keys before implementing a BST.
 
 ![https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Binary_search_tree.svg/400px-Binary_search_tree.svg.png](https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Binary_search_tree.svg/400px-Binary_search_tree.svg.png)
 
@@ -416,103 +385,61 @@ Searching a binary search tree for a specific key can be programmed recursively 
 Begin by examining the root node. If the tree is null, the key we are searching for does not exist in the tree. Otherwise, if the key equals that of the root, the search is successful and we return the node. If the key is less than that of the root, we search the left subtree. Similarly, if the key is greater than that of the root, we search the right subtree. This process is repeated until the key is found or the remaining subtree is null. If the searched key is not found after a null subtree is reached, then the key is not present in the tree. This is easily expressed as a recursive algorithm (implemented in Python):
 
 ```python
-1 def search_recursively(key, node):
-2     if node is None or node.key == key:
-3         return node
-4     if key < node.key:
-5         return search_recursively(key, node.left)
-6     # key > node.key
-7     return search_recursively(key, node.right)
+def search_recursively(key, node):
+    if node is None or node.key == key:
+        return node
+    if key < node.key:
+        return search_recursively(key, node.left)
+    # key > node.key
+    return search_recursively(key, node.right)
 ```
 
 The same algorithm can be implemented iteratively:
 
 ```python
- 1 def search_iteratively(key, node):
- 2     current_node = node
- 3     while current_node is not None:
- 4         if key == current_node.key:
- 5             return current_node
- 6         elif key < current_node.key:
- 7             current_node = current_node.left
- 8         else: # key > current_node.key:
- 9             current_node = current_node.right
-10     return None
+def search_iteratively(key, node):
+    current_node = node
+    while current_node is not None:
+        if key == current_node.key:
+            return current_node
+        elif key < current_node.key:
+            current_node = current_node.left
+        else: # key > current_node.key:
+            current_node = current_node.right
+    return None
 ```
 
 ### Heaps
 
-Heap is a special case of balanced binary tree data structure where the root-node key is compared with its children and arranged accordingly.
-
-If **α** has child node **β** then − **key(α) ≥ key(β)**
-
-As the value of parent is greater than that of child, this property generates **Max Heap**. Based on this criteria, a heap can be of two types −
-
-**Max-Heap** − Where the value of the root node is greater than or equal to either of its children.
+A binary heap is a complete binary tree with a local ordering rule. In a **max-heap**, every parent is greater than or equal to each of its children, so the largest value is at the root.
 
 ![maxheap](assets/img/maxheap.png)
 
-**Min-Heap** − Where the value of the root node is less than or equal to either of its children.
+In a **min-heap**, every parent is less than or equal to each of its children, so the smallest value is at the root.
 
 ![minheap](assets/img/minheap.png)
 
-The heap is one maximally efficient implementation of an [abstract data type](https://en.wikipedia.org/wiki/Abstract_data_type) called a [priority queue](https://en.wikipedia.org/wiki/Priority_queue), and in fact priority queues are often referred to as "heaps", regardless of how they may be implemented.
-
-Heaps are also crucial in several efficient [graph](https://en.wikipedia.org/wiki/Graph_theory) [algorithms](https://en.wikipedia.org/wiki/Algorithm) such as [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm). In a heap, the highest (or lowest) priority element is always stored at the root. A heap is not a sorted structure and can be regarded as partially ordered. As visible from the heap-diagram, there is no particular relationship among nodes on any given level, even among the siblings. When a heap is a complete binary tree, it has a smallest possible height—a heap with N nodes always has **log N height**.
-
-A heap is a useful data structure when you need to remove the object with the highest (or lowest) priority.
+A binary heap keeps only the parent-child ordering. Siblings and nodes on the same level can appear in any order consistent with that rule. A nonempty heap with n nodes has height ⌊log₂ n⌋, measured in edges. Repeated insertion builds a heap in O(n log n) time in the worst case. Bottom-up heap construction takes O(n).
 
 ## Algorithms
 
-### Bubble sort
+### Sorting
 
-A **simple** sorting algorithm that repeatedly steps through the list to be sorted, **compares each pair of adjacent items and swaps them if they are in the wrong order (ie if 4 is next to 1, they will be swapped.** The pass through the list is repeated until no swaps are needed, which indicates that the list is sorted. The algorithm, which is a [comparison sort](https://en.wikipedia.org/wiki/Comparison_sort), is named for the way smaller or larger elements "bubble" to the top of the list. Although the algorithm is simple, it is too slow and impractical for most problems even when compared to insertion sort. It can be practical if the input is usually in sorted order but may occasionally have some out-of-order elements nearly in position.
+| Algorithm | Best case | Average case | Worst case | Auxiliary space | Stable in the usual implementation |
+| --- | --- | --- | --- | --- | --- |
+| Bubble sort with early exit | Θ(n) | Θ(n²) | Θ(n²) | O(1) | Yes |
+| Insertion sort | Θ(n) | Θ(n²) | Θ(n²) | O(1) | Yes |
+| Merge sort on arrays | Θ(n log n) | Θ(n log n) | Θ(n log n) | O(n) | Yes |
+| In-place partition quicksort | Θ(n log n) | Θ(n log n) | Θ(n²) | O(log n) expected stack, O(n) worst case for direct recursion | Typically no |
+| Selection sort | Θ(n²) | Θ(n²) | Θ(n²) | O(1) | Typically no |
 
-### Insertion sort
+- **Bubble sort** swaps adjacent out-of-order values and repeats until a pass makes no swaps.
+- **Insertion sort** inserts each value into the sorted prefix. With few inversions, it does little shifting.
+- **Merge sort** sorts two halves recursively and then merges them. For stability, take an equal item from the left half first.
+- **Quicksort** partitions around a pivot and recurses on the resulting ranges. Randomized pivot selection gives expected O(n log n) time for distinct keys. A three-way partition handles many equal keys efficiently.
+- **Selection sort** repeatedly scans the unsorted suffix for the smallest value and swaps it into the next position. It makes O(n) swaps even though it makes Θ(n²) comparisons.
 
-**Insertion sort** is a simple [sorting algorithm](https://en.wikipedia.org/wiki/Sorting_algorithm) that builds the final [sorted array](https://en.wikipedia.org/wiki/Sorted_array) (or list) one item at a time. It is much less efficient on large lists than more advanced algorithms such as [quicksort](https://en.wikipedia.org/wiki/Quicksort), [heapsort](https://en.wikipedia.org/wiki/Heapsort), or [merge sort](https://en.wikipedia.org/wiki/Merge_sort). However, insertion sort provides several advantages:
-
-- Simple implementation
-- Efficient for (quite) small data sets, much like other quadratic sorting algorithms
-- More efficient in practice than most other simple quadratic (i.e., [O](https://en.wikipedia.org/wiki/Big_O_notation)(*n*2)) algorithms such as [selection sort](https://en.wikipedia.org/wiki/Selection_sort) or [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort)
-- [Adaptive](https://en.wikipedia.org/wiki/Adaptive_sort), i.e., efficient for data sets that are already substantially sorted: the [time complexity](https://en.wikipedia.org/wiki/Time_complexity) is _O_(_nk_) when each element in the input is no more than k places away from its sorted position
-- [Stable](https://en.wikipedia.org/wiki/Stable_sort); i.e., does not change the relative order of elements with equal keys
-- [In-place](https://en.wikipedia.org/wiki/In-place_algorithm); i.e., only requires a constant amount O(1) of additional memory space
-- [Online](https://en.wikipedia.org/wiki/Online_algorithm); i.e., can sort a list as it receives it
-
-When people manually sort cards in a bridge hand, most use a method that is similar to insertion sort.
-
-### Merge sort
-
-**merge sort** (also commonly spelled **mergesort**) is an efficient, general-purpose, [comparison-based](https://en.wikipedia.org/wiki/Comparison_sort) [sorting algorithm](https://en.wikipedia.org/wiki/Sorting_algorithm). Most implementations produce a [stable sort](https://en.wikipedia.org/wiki/Sorting_algorithm#Stability), which means that the implementation preserves the input order of [equal](<https://en.wikipedia.org/wiki/Equality_(mathematics)>) elements in the sorted output. Mergesort is a divide and conquer algorithm.
-
-An example of merge sort. First divide the list into the smallest unit (1 element), then compare each element with the adjacent list to sort and merge the two adjacent lists. Finally all the elements are sorted and merged.
-
-### Quick sort
-
-Quicksort (sometimes called partition-exchange sort) is an efficient sorting algorithm, serving as a systematic method for placing the elements of an array in order.
-
-Quicksort is a comparison sort, meaning that it can sort items of any type for which a "less-than" relation (formally, a total order) is defined. In efficient implementations it is not a stable sort, meaning that the relative order of equal sort items is not preserved. Quicksort can operate in-place on an array, requiring small additional amounts of memory to perform the sorting.
-
-Mathematical analysis of quicksort shows that, on average, the algorithm takes O(n log n) comparisons to sort n items. In the worst case, it makes O(n2) comparisons, though this behavior is rare.
-
-Quicksort first divides a large array into two smaller sub-arrays: the low elements and the high elements. Quicksort can then recursively sort the sub-arrays.
-
-**The steps are:**
-
-- Pick an element, called a pivot, from the array.
-- Partitioning: reorder the array so that all elements with values less than the pivot come before the pivot, while all elements with values greater than the pivot come after it (equal values can go either way). After this partitioning, the pivot is in its final position. This is called the partition operation.
-- Recursively apply the above steps to the sub-array of elements with smaller values and separately to the sub-array of elements with greater values.
-
-The base case of the recursion is arrays of size zero or one, which never need to be sorted.
-
-The pivot selection and partitioning steps can be done in several different ways; the choice of specific implementation schemes greatly affects the algorithm's performance.
-
-### Selection sort
-
-In computer science, selection sort is a sorting algorithm, specifically an in-place comparison sort. It has O(n2) time complexity, making it inefficient on large lists, and generally performs worse than the similar insertion sort. Selection sort is noted for its simplicity, and it has performance advantages over more complicated algorithms in certain situations, particularly where auxiliary memory is limited.
-
-The algorithm divides the input list into two parts: the sublist of items already sorted, which is built up from left to right at the front (left) of the list, and the sublist of items remaining to be sorted that occupy the rest of the list. Initially, the sorted sublist is empty and the unsorted sublist is the entire input list. The algorithm proceeds by finding the smallest (or largest, depending on sorting order) element in the unsorted sublist, exchanging (swapping) it with the leftmost unsorted element (putting it in sorted order), and moving the sublist boundaries one element to the right.
+JavaScript's array `sort()` mutates the original array and uses string ordering by default. Use `numbers.sort((a, b) => a - b)` for numeric order or `numbers.toSorted((a, b) => a - b)` to produce a sorted copy in runtimes that support it. JavaScript requires stable sorting and leaves the algorithm to the implementation.
 
 ### Searches
 
@@ -520,87 +447,59 @@ The algorithm divides the input list into two parts: the sublist of items alread
 
 ### Traversals
 
-Graph traversal means visiting every vertex and edge exactly once in a well-defined order. While using certain graph algorithms, you must ensure that each vertex of the graph is visited exactly once. The order in which the vertices are visited are important and may depend upon the algorithm or question that you are solving.
-
-During a traversal, it is important that you track which vertices have been visited. The most common way of tracking vertices is to mark them.
+A traversal starting from one vertex covers the vertices reachable from that start. To cover a disconnected graph, restart from each unseen vertex. With adjacency lists, a full traversal takes O(V + E) time and O(V) auxiliary space. An undirected edge typically appears in both endpoints’ lists.
 
 ### Breadth First Search (BFS)
 
-BFS is the most commonly used approach to traverse a graph.
+BFS uses a FIFO queue to explore vertices in increasing distance from the start. It finds shortest paths by edge count in an unweighted graph. Mark vertices when enqueuing them so multiple parents cannot enqueue the same vertex. To reconstruct a path, store the predecessor on first discovery.
 
-BFS is a traversing algorithm where you should start traversing from a **selected node (source or starting node)** and traverse the graph **layerwise** thus exploring the neighbour nodes (nodes which are directly connected to source node). You must then move towards the next-level neighbour nodes.
+![Graph traversal by breadth-first layers](https://he-s3.s3.amazonaws.com/media/uploads/fdec3c2.jpg)
 
-As the name BFS suggests, you are required to traverse the graph breadthwise as follows:
-
-1. First move horizontally and visit all the nodes of the current layer
-2. Move to the next layer
-
-![https://he-s3.s3.amazonaws.com/media/uploads/fdec3c2.jpg](https://he-s3.s3.amazonaws.com/media/uploads/fdec3c2.jpg)
-
-The distance between the nodes in layer 1 is comparitively lesser than the distance between the nodes in layer 2. Therefore, in BFS, you must traverse all the nodes in layer 1 before you move to the nodes in layer 2.
-
-**Traversing child nodes**
-
-A graph can contain cycles, which may bring you to the same node again while traversing the graph. To avoid processing of same node again, use a boolean array which marks the node after it is processed. While visiting the nodes in the layer of a graph, store them in a manner such that you can traverse the corresponding child nodes in a similar order.
-
-In the earlier diagram, start traversing from 0 and visit its child nodes 1, 2, and 3. Store them in the order in which they are visited. This will allow you to visit the child nodes of 1 first (i.e. 4 and 5), then of 2 (i.e. 6 and 7), and then of 3 (i.e. 7) etc.
-
-To make this process easy, use a queue to store the node and mark it as 'visited' until all its neighbours (vertices that are directly connected to it) are marked. The queue follows the First In First Out (FIFO) queuing method, and therefore, the neigbors of the node will be visited in the order in which they were inserted in the node i.e. the node that was inserted first will be visited first, and so on.
-
-```
-BFS (G, s)                   //Where G is the graph and s is the source node
-    let Q be queue.
-    Q.enqueue( s ) //Inserting s in queue until all its neighbour vertices are marked.
-
-    mark s as visited.
-    while ( Q is not empty)
-        //Removing that vertex from queue,whose neighbour will be visited now
-        v  =  Q.dequeue( )
-
-        //processing all the neighbours of v
-        for all neighbours w of v in Graph G
-           if w is not visited
-               Q.enqueue( w )             //Stores w in Q to further visit its neighbour
-               mark w as visited.
+```text
+BFS(graph, start)
+    queue = [start]
+    seen = {start}
+    while queue is not empty
+        vertex = queue.dequeue()
+        visit(vertex)
+        for neighbor of graph[vertex]
+            if neighbor is not in seen
+                add neighbor to seen
+                queue.enqueue(neighbor)
 ```
 
 ### Depth First Search (DFS)
 
-The DFS algorithm is a recursive algorithm that uses the idea of **backtracking**. It involves exhaustive searches of all the nodes by going ahead, if possible, else by backtracking.
+DFS follows a path as far as it can, then backtracks to explore other paths. Use it to traverse reachable vertices or build algorithms that need discovery and finish order. For example, detect a directed cycle by distinguishing vertices on the active path from vertices whose search is complete.
 
-Here, the word backtrack means that when you are moving forward and there are no more nodes along the current path, you move backwards on the same path to find nodes to traverse. All the nodes will be visited on the current path till all the unvisited nodes have been traversed after which the next path will be selected.
+![Graph traversal by depth-first paths](https://he-s3.s3.amazonaws.com/media/uploads/9fa1119.jpg)
 
-![https://he-s3.s3.amazonaws.com/media/uploads/9fa1119.jpg](https://he-s3.s3.amazonaws.com/media/uploads/9fa1119.jpg)
-
-This recursive nature of DFS can be implemented using stacks. The basic idea is as follows:
-
-1. Pick a starting node and push all its adjacent nodes into a stack.
-2. Pop a node from stack to select the next node to visit and push all its adjacent nodes into a stack.
-3. Repeat this process until the stack is empty. However, ensure that the nodes that are visited are marked. This will prevent you from visiting the same node more than once. If you do not mark the nodes that are visited and you visit the same node more than once, you may end up in an infinite loop.
-
+```text
+DFS(graph, vertex, seen)
+    add vertex to seen
+    visit(vertex)
+    for neighbor of graph[vertex]
+        if neighbor is not in seen
+            DFS(graph, neighbor, seen)
 ```
-// iterative
-DFS-iterative (G, s):  //Where G is graph and s is source vertex
-      let S be stack
-      S.push( s )            //Inserting s in stack
-      mark s as visited.
-      while ( S is not empty):
-          //Pop a vertex from stack to visit next
-          v  =  S.top( )
-         S.pop( )
-         //Push all the neighbours of v in stack that are not visited
-        for all neighbours w of v in Graph G:
-            if w is not visited :
-                     S.push( w )
-                    mark w as visited
 
-// recursive
-DFS-recursive(G, s):
-        mark s as visited
-        for all neighbours w of s in Graph G:
-            if w is not visited:
-                DFS-recursive(G, w)
-```
+For deep graphs, an explicit stack avoids exceeding the call stack. If finish order matters, store a frame with each vertex and its next neighbor so the iterative version can resume where the recursive version would return.
+
+## Problem-Solving Patterns
+
+| Pattern | When to reach for it | Practice prompt |
+| --- | --- | --- |
+| Frequency map or set | You need counts or fast membership checks | Find two distinct indices whose values sum to the target. |
+| Two pointers | A sorted array or a pair of positions constrains which pointer can move | Find a target sum in a sorted array in O(n) time with O(1) auxiliary space. |
+| Sliding window | A contiguous segment can grow or shrink while maintaining a useful invariant | Find the longest substring without repeated characters. Explain when the left edge moves. |
+| Prefix sums | Repeated range queries or subarray sums | Count subarrays with sum k, including negative values, by counting earlier prefix sums equal to the current sum minus k. |
+| Binary search on a predicate | A condition changes from false to true across an ordered search space | Find the first feasible capacity. State how the boundaries guarantee progress. |
+| Sort and scan | Relative order makes overlaps or groups easier to detect | Merge overlapping intervals. Agree on whether touching intervals merge. |
+| Backtracking | You need to enumerate valid choices and undo each choice on return | Generate unique permutations of a string with repeated letters. |
+| Dynamic programming | Subproblems overlap and a smaller state captures the information the future needs | Solve house robber. Define the state, recurrence, base cases, and evaluation order. |
+| Topological sort | Tasks have directed prerequisites | Return a valid course order, or report a cycle when the output omits vertices. |
+
+Explain the invariant before coding. For a variable-size sliding window, check whether shrinking restores the invariant. A window based only on a running sum can fail with negative values.
 
 ## Complexity
 
@@ -608,21 +507,15 @@ https://en.wikipedia.org/wiki/Big_O_notation
 
 ![bigo](assets/img/bigo.png)
 
-**Big O notation is the language we use for articulating how long an algorithm takes to run**. It's how we compare the efficiency of different approaches to a problem.
+**Big O** gives an asymptotic upper bound on how runtime or space grows with input size. **Θ** gives a tight bound. Name the inputs and specify the case you are analyzing. Worst case, expected case, and amortized cost answer different questions. For example, appending to a dynamic array is amortized O(1) across many appends even though a resize can make one append O(n).
 
-With big O notation we express the runtime in terms of how quickly it grows relative to the input, as the input gets arbitrarily large.
-
-1. **how quickly the runtime grows**—Some external factors affect the time it takes for a function to run: the speed of the processor, what else the computer is running, etc. So it's hard to make strong statements about the _exact runtime_ of an algorithm. Instead we use big O notation to express _how quickly its runtime grows_.
-2. **relative to the input**—Since we're not looking at an exact number, we need to phrase our runtime growth in terms of something. We use the size of the input. So we can say things like the runtime grows "on the order of the size of the input" (O(n)O(n)) or "on the order of the square of the size of the input" (O(n^2)O(n2)).
-3. **as the input gets arbitrarily large**—Our algorithm may have steps that seem expensive when nn is small but are eclipsed eventually by other steps as nn gets huge. For big O analysis, we care most about the stuff that grows fastest as the input grows, because everything else is quickly eclipsed as nn gets very large. If you know what an asymptote is, you might see why "big O analysis" is sometimes called "asymptotic analysis."
-
-**Note:** Often this "worst case" stipulation is implied.
+Count auxiliary space separately from input and output storage, and include the recursion stack. Add costs for sequential work and multiply for nested work only when the iteration counts justify it. Two independent input sizes may give O(n + m) or O(n × m).
 
 ![sorting-complexity](assets/img/sorting-complexity.png)
 
 ### Examples
 
-**This function runs in O(1) time (or "constant time") relative to its input**. The input arraycould be 1 item or 1,000 items, but this function would still just require one "step."
+**This function runs in O(1) time (or "constant time") relative to its input**. The input array could be 1 item or 1,000 items, but this function would still just require one "step."
 
 ```javascript
 function printFirstItem(arrayOfItems) {
@@ -669,18 +562,13 @@ function printAllItemsTwice(theArray) {
     console.log(item);
   });
 
-  // O(n) + O(n) = O(n^2)
-  //             = O(n)
+  // Two sequential linear passes take O(n) total.
 }
 ```
 
 ### Logarithms
 
-A common example of a logarithms is the Binary search:
-
-**Binary search** is a technique used to search sorted data sets. It works by selecting the middle element of the data set, and compares it against a target value. If the values match it will return success. If the target value is higher than the value of the probe element it will take the upper half of the data set and perform the same operation against it. Likewise, if the target value is lower than the value of the probe element it will perform the operation against the lower half. It will continue to halve the data set with each iteration until the value has been found or until it can no longer split the data set.
-
-This type of algorithm is described as **O(log N)**. The iterative halving of data sets described in the binary search example produces a growth curve that peaks at the beginning and slowly flattens out as the size of the data sets increase e.g. an input data set containing 10 items takes one second to complete, a data set containing 100 items takes two seconds, and a data set containing 1000 items will take three seconds. Doubling the size of the input data set has little effect on its growth as after a single iteration of the algorithm the data set will be halved and therefore on a par with an input data set half the size. This makes algorithms like binary search extremely efficient when dealing with large data sets.
+Binary search halves the remaining search interval on each step. For n sorted elements with constant-time indexed access and comparisons, it takes O(log n) time in the worst case. Doubling n adds at most one iteration to the worst-case bound. An iterative implementation uses O(1) auxiliary space.
 
 # JavaScript + Web APIs
 
@@ -690,40 +578,15 @@ https://www.sitepoint.com/5-typical-javascript-interview-exercises/
 
 [Prototypal inheritance](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
 
-When it comes to inheritance, JavaScript only has one construct: objects. Each object has a private property (referred to as `[[Prototype]]` ) which holds a link to another object called its **prototype**. That prototype object has a prototype of its own, and so on until an object is reached with `null` as its prototype. By definition, `null` has no prototype, and acts as the final link in this **prototype chain**.
+An object's internal `[[Prototype]]` link points to another object or to `null`. Property lookup checks the object's own properties and then follows the prototype chain. An own property can shadow an inherited property. `Object.getPrototypeOf(obj)` reads the link.
 
-Nearly all objects in JavaScript are instances of [`Object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) which sits on the top of a prototype chain.
-
-While this is often considered to be one of JavaScript's weaknesses, the prototypal inheritance model is in fact more powerful than the classic model. It is, for example, fairly trivial to build a classic model on top of a prototypal model.
-
-### What’s the Difference Between Class & Prototypal Inheritance?
-
-**Class Inheritance:** **A class is like a blueprint — a description of the object to be created.** Classes inherit from classes and **create subclass relationships**: hierarchical class taxonomies.
-
-Instances are typically instantiated via constructor functions with the *`new`*keyword. Class inheritance may or may not use the _`class`_ keyword from ES6. Classes as you may know them from languages like Java don’t technically exist in JavaScript. Constructor functions are used, instead. The ES6 _`class`_ keyword desugars to a constructor function:
-
-```
-class Foo {}
-typeof Foo // 'function'
-```
-
-In JavaScript, class inheritance is implemented on top of prototypal inheritance, but that does not mean that it does the same thing:
-
-JavaScript’s class inheritance uses **the prototype chain** to wire the child _`Constructor.prototype`_ to the parent _`Constructor.prototype`_ for delegation. Usually, the _`super()`_ constructor is also called. Those steps form **single-ancestor parent/child hierarchies** and **create the tightest coupling available in OO design.**
-
-**Prototypal Inheritance:** **A prototype is a working object instance.** Objects inherit directly from other objects.
-
-Instances may be composed from many different source objects, allowing for easy selective inheritance and a flat [[Prototype]] delegation hierarchy. In other words, **class taxonomies are not an automatic side-effect of prototypal OO**: _a critical distinction._
-
-Instances are typically instantiated via factory functions, object literals, or _`Object.create()`_.
+For a constructor `Widget`, `new Widget()` normally creates an object whose prototype is `Widget.prototype`. The constructor's `prototype` property and the instance's internal prototype link serve different roles. Class syntax uses the same delegation model. For `class Child extends Parent`, instance methods are inherited through `Child.prototype`, and static members through the link from `Child` to `Parent`. The language also gives class constructors special rules, such as requiring `new`.
 
 ## Scope
 
 [Scoping](https://spin.atomicobject.com/2014/10/20/javascript-scope-closures/)
 
-JavaScript has _lexical scoping_ with _function scope_. In other words, even though JavaScript looks like it should have block scope because it uses curly braces { }, **a new scope is created only when you create a new function.**
-
-> **Lexical scoping** (sometimes known as static **scoping** ) is a convention used with many programming languages that sets the **scope** (range of functionality) of a variable so that it may only be called (referenced) from within the block of code in which it is defined.
+JavaScript is lexically scoped. Name lookup follows the nesting of declarations in source code. `var` is function scoped inside a function. `let`, `const`, and `class` declarations are block scoped. Modules also have their own top-level scope.
 
 ```javascript
 var outerFunction = function () {
@@ -756,17 +619,7 @@ In this example, the variable `x` is available everywhere inside of `outerFuncti
 
 [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)
 
-> A closure is a special kind of object that combines two things: a function, and the environment in which that function was created. The environment consists of any local variables that were in-scope at the time that the closure was created.
-
-A closure is an inner function that has access to the outer (enclosing) function’s variables—scope chain.
-
-**The closure has three scope chains:** it has access to its **own scope** (variables defined between its curly brackets), it has access to the **outer function’s variables**, and it has access to the **global variables**.
-
-The inner function has access not only to the outer function’s variables, but also to the outer function’s parameters. Note that the inner function cannot call the outer function’s _arguments_ object, however, even though it can call the outer function’s parameters directly.
-
-**A closure is created by adding a function inside another function.**
-
-> A _closure_ is the combination of a function and the lexical environment within which that function was declared.
+A closure is a function together with access to its surrounding lexical environment. It can retain access to outer bindings after the outer function returns. It observes changes to those bindings. For example, callbacks created in a `for (let i = …)` loop get per-iteration bindings, while callbacks closing over `var i` share one binding.
 
 ```javascript
 function init() {
@@ -785,281 +638,66 @@ init();
 
 ## Event bubbling
 
-[Event bubbling](http://javascript.info/tutorial/bubbling-and-capturing)
+DOM event dispatch proceeds through capture, target, and, for bubbling events, bubble. Capture listeners run from ancestors toward the target. At the target, capture listeners run before non-capture listeners. During bubbling, non-capture listeners run back up the ancestor path. Events such as `focus` and `blur` can be captured, and their counterparts `focusin` and `focusout` bubble.
 
-https://www.sitepoint.com/event-bubbling-javascript/
+`event.target` identifies the apparent origin of the event. `event.currentTarget` is the element handling it. With delegation, attach one listener to a container, find the relevant child with `closest()`, and check that it belongs to that container. Shadow DOM can retarget events at a component boundary.
 
-**Event bubbling** relates to the order in which event handlers are called when one element is nested inside a second element, and both elements have registered a listener for the same event (a click, for example). But event bubbling is only one piece of the puzzle. It is often mentioned in conjunction with **event capturing** and **event propagation**.
-
-**What is the Event Propagation?**
-
-Let’s start with event propagation. **This is the blanket term for both event bubbling and event capturing**. A click on an image does not only generate a `click` event for the corresponding `IMG` element, but also for the parent `A`, for the grandfather `LI` and so on, going all the way up through all the element’s ancestors, before terminating at the `window` object.
-
-In DOM terminology, the image is the *event target*, the innermost element over which the click originated. The event target, plus its ancestors, from its parent up through to the `window` object, form a branch in the DOM tree. For example, in the image gallery, this branch will be composed of the nodes: `IMG`, `A`, `LI`, `UL`, `BODY`, `HTML`, `document`, `window`.
-
-This branch is important because it is the path along which the events propagate (or flow). This propagation is the process of calling all the listeners for the given event type, attached to the nodes on the branch. Each listener will be called with an `event` object that gathers information relevant to the event.
-
-Remember that several listeners can be registered on a node for the same event type. When the propagation reaches one such node, listeners are invoked in the order of their registration.
-
-**The propagation is bidirectional, from the window to the event target and back. This propagation can be divided into three phases:**
-
-1. From the window to the event target parent: this is the **capture phase**
-2. The event target itself: this is the **target phase**
-3. From the event target parent back to the window: the **bubble phase**
-
-**The Event Capture Phase**
-
-In this phase only the _capturer_ listeners are called, namely, those listeners that were registered using a value of `true` for the third parameter of [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener):
-
-```
-el.addEventListener('click', listener, true)
-```
-
-If this parameter is omitted, its default value is false and the listener is not a capturer.
-
-So, during this phase, only the capturers found on the path from the window to the event target parent are called.
-
-**The Event Target Phase**
-
-In this phase all the listeners registered on the event target will be invoked, regardless of the value of their capture flag.
-
-**The Event Bubbling Phase**
-
-During the event bubbling phase only the non-capturers will be called. That is, only the listeners registered with a value of `false` for the third parameter of `addEventListener()`:
-
-```javascript
-el.addEventListener('click', listener, false) // listener doesn't capture
-el.addEventListener('click', listener) // listener doesn't capture
-```
-
-Note that while all events flow down to the event target with the capture phase, `focus`, `blur`, `load` and some others, don’t bubble up. That is, their travel stops after the _target_ phase.
-
-![eventprop](assets/img/eventprop.png)
+![Event propagation phases](assets/img/eventprop.png)
 
 ### `preventDefault` vs. `stopPropagation`
 
-- `stopPropagation` stops the event from bubbling up the event chain.
-- `preventDefault` prevents the default action the browser makes on that event.
-
-With `stopPropagation` only the **buttons click handler** is called and the **divs click handler** never fires.
-
-Where as if you just `preventDefault` only the browsers default action is stopped but the div's click handler still fires.
+- `preventDefault()` cancels the default action of a cancelable event when called from a non-passive listener.
+- `stopPropagation()` prevents the event from continuing along its propagation path. Other listeners in the current dispatch step can still run.
+- `stopImmediatePropagation()` also prevents remaining listeners for the event on the current target.
 
 ## Apply, call, and bind
 
-[Apply, call, and bind](http://javascriptissexy.com/javascript-apply-call-and-bind-methods-are-essential-for-javascript-professionals/)
-
-Use `.bind()` when you want that **function to later be called with a certain context, useful in events**.
-
-Use `.call()` or `.apply()` when you want to **invoke the function immediately, and modify the context**.
-
-`call` &`apply` call the function immediately, whereas `bind` returns a function that, when later executed, will have the correct context set for calling the original function. This way you can maintain context in async callbacks and events.
-
-**Example:**
+`call` invokes a function with a receiver and individual arguments. `apply` invokes it with a receiver and an array or array-like object of arguments. `bind` creates a function with a preset receiver and optional leading arguments.
 
 ```javascript
-function MyObject(element) {
-  this.elm = element;
-  element.addEventListener("click", this.onClick.bind(this), false);
+function greet(greeting, punctuation) {
+  return greeting + ", " + this.name + punctuation;
 }
 
-MyObject.prototype.onClick = function (e) {
-  var t = this; //do something with [t]...
-  //without bind the context of this function wouldn't be a MyObject
-  //instance as you would normally expect.
-};
+const person = { name: "Riley" };
+greet.call(person, "Hi", "!"); // "Hi, Riley!"
+greet.apply(person, ["Hi", "!"]); // "Hi, Riley!"
+
+const sayHi = greet.bind(person, "Hi");
+sayHi("!"); // "Hi, Riley!"
 ```
 
-A simple, naive implementation of bind would be like:
-
-```javascript
-Function.prototype.bind = function (ctx) {
-  var fn = this;
-  return function () {
-    fn.apply(ctx, arguments);
-  };
-};
-```
-
-**Bind()**
-
-The `bind()` method creates a new function that, when called, has its `this` keyword set to the provided value, with a given sequence of arguments preceding any provided when the new function is called.
-
-**Apply()**
-
-The `apply()` method calls a function with a given `this` value, and `arguments` provided as an array (or an [array-like object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections#Working_with_array-like_objects)).
-
-**Call()**
-
-The `call()` method calls a function with a given `this` value and arguments provided individually.
-
-**Call vs. Apply**
-
-The difference is that `apply` lets you invoke the function with `arguments` as an array; `call`requires the parameters be listed explicitly. A useful mnemonic is \*"\*_A** for **a**rray and **C** for **c\*\*omma."_
-
-**Pseudo syntax:**
-
-`theFunction.apply(valueForThis, arrayOfArgs)`
-
-`theFunction.call(valueForThis, arg1, arg2, ...)`
-
-**Sample code:**
-
-```javascript
-function theFunction(name, profession) {
-  console.log("My name is " + name + " and I am a " + profession + ".");
-}
-theFunction("John", "fireman");
-theFunction.apply(undefined, ["Susan", "school teacher"]);
-theFunction.call(undefined, "Claude", "mathematician");
-theFunction.call(undefined, ...["Matthew", "physicist"]); // used with the spread operator
-
-// Output:
-
-// My name is John and I am a fireman.
-// My name is Susan and I am a school teacher.
-// My name is Claude and I am a mathematician.
-// My name is Matthew and I am a physicist.
-```
+Arrow functions keep the enclosing `this`. Save the result of `bind` if you need to unregister a listener later, since each call produces a different function.
 
 ## Hoisting
 
-[Variable and function hoisting](http://adripofjavascript.com/blog/drips/variable-and-function-hoisting)
+Hoisting describes how bindings are set up before code in a scope runs. JavaScript does this during scope initialization.
 
-> Hoisting is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution.
+- A function declaration at function or module scope is initialized with its function, so you can call it before its declaration.
+- A `var` binding is initialized to `undefined`. Its initializer runs where it appears.
+- `let`, `const`, and `class` bindings exist before their declarations run, but accessing them in the temporal dead zone throws a `ReferenceError`.
+- A function expression follows the rules of the binding that holds it.
 
-Function declarations and variable declarations are always moved (“hoisted”) invisibly to the top of their containing scope by the JavaScript interpreter. Function parameters and language-defined names are, obviously, already there. This means that code like this:
+## Currying and Partial Application
 
-```javascript
-function foo() {
-  bar();
-  var x = 1;
-}
-```
-
-is actually interpreted like this:
+Currying turns a function of multiple arguments into a series of one-argument functions. Partial application fixes some arguments and returns a function that accepts the rest in a later call.
 
 ```javascript
-function foo() {
-  var x;
-  bar();
-  x = 1;
-}
-```
+const volume = (length, width, height) => length * width * height;
+const curriedVolume = length => width => height => volume(length, width, height);
+const volumeAtLengthTwo = (width, height) => volume(2, width, height);
 
-### Currying
-
-[Currying](http://www.sitepoint.com/currying-in-functional-javascript/)
-
-Currying is a way of constructing functions that allows partial application of a function’s arguments. What this means is that you can pass all of the arguments a function is expecting and get the result, or pass a subset of those arguments and get a function back that’s waiting for the rest of the arguments.
-
-```javascript
-var greetCurried = function (greeting) {
-  return function (name) {
-    console.log(greeting + ", " + name);
-  };
-};
-```
-
-The only problem is the syntax. As you build these curried functions up, you need to keep nesting returned functions, and call them with new functions that require multiple sets of parentheses, each containing its own isolated argument. It can get messy.
-
-To address that problem, one approach is to create a quick and dirty currying function that will take the name of an existing function that was written without all the nested returns. A currying function would need to pull out the list of arguments for that function, and use those to return a curried version of the original function:
-
-```javascript
-var curryIt = function (uncurried) {
-  var parameters = Array.prototype.slice.call(arguments, 1);
-  return function () {
-    return uncurried.apply(
-      this,
-      parameters.concat(Array.prototype.slice.call(arguments, 0))
-    );
-  };
-};
-```
-
-To use this, we pass it the name of a function that takes any number of arguments, along with as many of the arguments as we want to pre-populate. What we get back is a function that’s waiting for the remaining arguments:
-
-```javascript
-var greeter = function (greeting, separator, emphasis, name) {
-  console.log(greeting + separator + name + emphasis);
-};
-var greetHello = curryIt(greeter, "Hello", ", ", ".");
-greetHello("Heidi"); //"Hello, Heidi."
-greetHello("Eddie"); //"Hello, Eddie."
-```
-
-**Practical Applications**
-
-```javascript
-function converter(toUnit, factor, offset, input) {
-  offset = offset || 0;
-  return [((offset + input) * factor).toFixed(2), toUnit].join(" ");
-}
-
-var milesToKm = converter.curry("km", 1.60936, undefined);
-var poundsToKg = converter.curry("kg", 0.4546, undefined);
-var farenheitToCelsius = converter.curry("degrees C", 0.5556, -32);
-
-milesToKm(10); // returns "16.09 km"
-poundsToKg(2.5); // returns "1.14 kg"
-farenheitToCelsius(98); // returns "36.67 degrees C"
-```
-
-This relies on a curry extension of Function, although as you can see it only uses apply (nothing too fancy):
-
-```javascript
-Function.prototype.curry = function () {
-  if (arguments.length < 1) {
-    return this; //nothing to curry with - return function
-  }
-
-  var __method = this;
-  var args = toArray(arguments);
-
-  return function () {
-    return __method.apply(this, args.concat([].slice.apply(null, arguments)));
-  };
-};
+curriedVolume(2)(3)(4); // 24
+volumeAtLengthTwo(3, 4); // 24
 ```
 
 ## Var, Let & Const
 
-**Var**
+- `var` uses the enclosing function scope, or the enclosing script or module scope at the top level.
+- `let` uses block scope and permits reassignment. A declaration without an initializer receives `undefined` when evaluated.
+- `const` uses block scope and requires an initializer in an ordinary declaration. The binding is fixed. If it holds an object, the object can still be mutated.
 
-The most important thing to know about the `var` keyword is that it is **function scoped**. Scope refers to how a computer keeps track of all the variables in a program, specifically the environment in which each variable is accessible. Typically we talk about scope as either being _global_ and therefore available everywhere or _local_ and reserved for a specific block of code.
-
-When using `var` our local scope is within a function. This means that a variable with the same name can be used in two separate functions as each has their own local scope. In fact, we can use the same variable three times if we also include it in the global scope.
-
-The function-based nature of `var` also leads to JavaScript behavior such as [hoisting](https://wsvincent.com/javascript-hoisting/), where variable and function declarations are “hoisted” to the top of the scope before assignments.
-
-**Hoisting**
-
-*Hoisting* is a behavior in JavaScript where variable and function declarations are “hoisted” to the top of their scope before code execution. This can result in confusing behaviour, such as the ability to call variables and functions before you wrote them.
-
-**Let**
-
-The **let** statement declares a local variable in a block scope. It is similar to **var**, in that we can optionally initialise the variable.
-
-The main difference between `let` and `var` is that variable declared with `let` is block scoped and variables declared with `var` is function scoped.
-
-**Const**
-
-The **const declaration** creates a read-only reference to a value. It does **not** mean the value it holds is immutable, just that the variable identifier cannot be reassigned. For instance, in the case where the content is an object, this means the object's contents (e.g., its parameters) can be altered.
-
-**Constants are block-scoped**, much like variables defined using the `let` statement. The value of a constant cannot change through re-assignment, and it can't be redeclared.
-
-**Temporal Dead Zone:**
-
-**let** bindings are created at the top of the (block) scope containing the declaration, commonly referred to as "hoisting". Unlike variables declared with `var`, which will start with the value `undefined`, `let` variables are *not* initialized until their definition is evaluated. Accessing the variable before the initialization results in a `ReferenceError`. The variable is in a "temporal dead zone" from the start of the block until the initialization is processed.
-
-```javascript
-function do_something() {
-  console.log(bar); // undefined
-  console.log(foo); // ReferenceError
-  var bar = 1;
-  let foo = 2;
-}
-```
+Both `let` and `const` have a temporal dead zone from the start of their scope until initialization.
 
 ## Arrow Functions
 
@@ -1071,13 +709,7 @@ There is one subtle difference in behavior between ordinary `function`functions 
 
 Generators are functions which can be exited and later re-entered. Their context (variable bindings) will be saved across re-entrances.
 
-> Generator functions are a feature introduced in ES6 that allows a function to _generate many values over time_ by returning an object which can be iterated over… an iterable with a _`.next()`_ method that returns objects
->
-> [The hidden power of generators](https://medium.com/javascript-scene/the-hidden-power-of-es6-generators-observable-async-flow-control-cfa4c7f31435)
 
-Generators in JavaScript -- especially when combined with Promises -- are a very powerful tool for asynchronous programming as they mitigate -- if not entirely eliminate -- the problems with callbacks, such as [Callback Hell](http://callbackhell.com/) and [Inversion of Control](https://frontendmasters.com/courses/rethinking-async-js/callback-problems-inversion-of-control/).
-
-**This pattern is what `async` functions are built on top of...**
 
 Calling a generator function does not execute its body immediately; an [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#iterator) object for the function is returned instead. When the iterator's `next()` method is called, the generator function's body is executed until the first [`yield`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield) expression, which specifies the value to be returned from the iterator or, with [`yield*`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*), delegates to another generator function. The `next()` method returns an object with a `value` property containing the yielded value and a `done` property which indicates whether the generator has yielded its last value as a boolean. Calling the `next()` method with an argument will resume the generator function execution, replacing the `yield` expression where execution was paused with the argument from `next()`.
 
@@ -1100,80 +732,32 @@ console.log(gen.next()); // { value: undefined, done: true }
 
 ## Map vs Object
 
-The **Map** object holds key-value pairs. Any value (both objects and [primitive values](https://developer.mozilla.org/en-US/docs/Glossary/Primitive)) may be used as either a key or a value. **A Map** object can iterate its elements in insertion order - a for..of loop will return an array of [key, value] for each iteration.
+Use `Map` for a dynamic collection keyed by arbitrary values, with insertion-order iteration and a `size` property. Object keys in a `Map` compare by identity. The specification requires average access time to be sublinear in the number of entries.
 
-**Objects** are similar to **Maps** in that both let you set keys to values, retrieve those values, delete keys, and detect whether something is stored at a key. Because of this, Objects have been used as Maps historically; however, there are important differences between Objects and Maps that make using a Map better.
-
-An Object has a prototype, so there are default keys in the map. However, this can be bypassed using map = Object.create(null). The keys of an Object are Strings, where they can be any value for a Map. You can get the size of a Map easily while you have to manually keep track of size for an Object.
-
-**Use maps over objects when keys are unknown until run time, and when all keys are the same type and all values are the same type.**
-
-**Use objects when there is logic that operates on individual elements.**
+Use an object for records with named fields or data that needs straightforward JSON serialization. Object property keys are strings or symbols. Plain objects inherit properties, so use `Object.hasOwn()` for own-property checks or a null-prototype object for a string-keyed dictionary. Object enumeration puts array-index keys before other string keys, even if they were added later.
 
 ## Virtual DOM
 
-[source](https://medium.com/@deathmood/how-to-write-your-own-virtual-dom-ee74acc13060)
+A virtual DOM is an in-memory representation of what a UI should look like. In React, rendering calls components to calculate their output. Reconciliation matches the next output to the previous one, and React applies DOM changes during the commit phase. A component can render again without causing any DOM mutation.
 
-Virtual DOM is any kind of **representation of a real DOM**
-
-When we change something in our Virtual DOM Tree, we get a new Virtual Tree. An algorithm then compares these two trees (old and new), finds differences and makes only necessary small changes to real DOM so it reflects it's virtual counterpart. So instead of updating the DOM when your application state changes, you simply create a virtual tree, which looks like the DOM state that you want. Virtual DOM will then figure out how to make the DOM look like this efficiently without recreating all of the DOM nodes.
-
-Virtual DOM allows you to update a view whenever state changes by creating a full virtual tree of the view and then patching the DOM efficiently to look exactly as you described it. This results in keeping manual DOM manipulation and previous state tracking out of your application code, promoting clean and maintainable rendering logic for web applications.
-
-**Why Virtual DOM?**
-
-DOM manipulation is the heart of the modern, interactive web. Unfortunately, it is also a lot slower than most JavaScript operations. This slowness is made worse by the fact that **most JavaScript frameworks update the DOM much more than they have to.**
-
-For example: let's say that you have a list that contains ten items. You check off the first item. Most JavaScript frameworks would rebuild _the entire list_. That's ten times more work than necessary! Only one item changed, but the remaining nine get rebuilt exactly how they were before.
-
-Rebuilding a list is no big deal to a web browser, but modern websites can use huge amounts of DOM manipulation. Inefficient updating has become a serious problem.
-
-Manipulating the DOM is slow. Manipulating the virtual DOM is much faster, because nothing gets drawn onscreen. Think of manipulating the virtual DOM as editing a blueprint, as opposed to moving rooms in an actual house.
-
-**How it helps**
-
-In React, when you render a JSX element, every single virtual DOM object gets updated. This sounds incredibly inefficient, but the cost is insignificant because the **virtual DOM can update so quickly**.
-
-Once the virtual DOM has updated, then React compares the virtual DOM with a virtual DOM _snapshot_ that was taken right before the update.
-
-By comparing the new virtual DOM with a pre-update version, React figures out _exactly which virtual DOM objects have changed._ This process is called "diffing."
-
-Once React knows which virtual DOM objects have changed, then React updates those objects, _and only those objects,_ on the real DOM. In our example from earlier, React would be smart enough to rebuild your one checked-off list-item, and leave the rest of your list alone.
-
-This makes a big difference! React can update only the necessary parts of the DOM. React's reputation for performance comes largely from this innovation.
-
-In summary, here's what happens when you try to update the DOM in React:
-
-1. The entire virtual DOM gets updated.
-2. The virtual DOM gets compared to what it looked like before you updated it. React figures out which objects have changed.
-3. The changed objects, and the changed objects only, get updated on the _real_ DOM.
-4. Changes on the real DOM cause the screen to change.
+Component type, position, and keys affect whether state is preserved. Use stable IDs as keys for lists that can be reordered. Virtual DOM diffing also costs work, so measure performance in the browser before choosing an optimization. [React’s render and commit guide](https://react.dev/learn/render-and-commit)
 
 ## Shadow DOM
 
-Shadow DOM is used to encapsulate a DOM subtree from the rest of the page. Useful if you are making plug and play widgets. This **encapsulation means your document stylesheet can’t accidentally apply to encapsulated subtree**. Your **JavaScript can’t accidentally modify parts inside shadow Dom**; your **IDs wont overlap** and so on.
-
-Following code will change the buttons text to Japanese. But interestingly `host.innerText` will still give us `Hello, world!` because the DOM subtree under the shadow root is encapsulated. HTML5 input type range , Video , Audio etc all uses shadow DOM.
+Shadow DOM attaches an encapsulated subtree to a host element. Page selectors generally stop at the shadow boundary. Inherited styles and custom properties can still cross it, and components can expose styling hooks such as `::part()`. Shadow DOM is a component boundary and offers no security isolation.
 
 ```html
-<button>Hello, world!</button>
+<div id="greeting"></div>
 <script>
-  var host = document.querySelector("button");
-  var root = host.createShadowRoot();
-
+  const host = document.querySelector("#greeting");
+  const root = host.attachShadow({ mode: "open" });
   root.textContent = "こんにちは、影の世界!";
 </script>
 ```
 
 ## Async / Await
 
-_The await operator is used to wait for a Promise. It can only be used inside an async function._
-
-The `await` expression causes `async` function execution to pause until a `Promise` is resolved, that is fulfilled or rejected, and to resume execution of the `async` function after fulfillment. When resumed, the value of the `await` expression is that of the fulfilled `Promise`.
-
-If the `Promise` is rejected, the `await` expression throws the rejected value.
-
-If the value of the _expression_ following the `await` operator is not a `Promise`, it's converted to a [resolved Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve).
+An `async` function always returns a promise. `await` is available in async functions, async generators, and at the top level of ES modules. It suspends the surrounding execution until the awaited value settles and resumes asynchronously. A fulfilled promise yields its value, and a rejected promise throws its rejection reason. Plain values and thenables can also be awaited.
 
 **Example:**
 
@@ -1195,7 +779,7 @@ async function f1() {
 f1();
 ```
 
-If the value is not a `Promise`, it converts the value to a resolved `Promise`, and waits for it.
+Even when you await a plain value, the continuation runs asynchronously.
 
 ```javascript
 async function f2() {
@@ -1218,13 +802,45 @@ async function f3() {
 f3();
 ```
 
+## The Event Loop and Promise Combinators
+
+In a browser, JavaScript runs the current task to completion. At a microtask checkpoint, it drains queued microtasks, including promise reactions and `queueMicrotask()` callbacks. Rendering can occur at a rendering opportunity after microtasks. Timers schedule later tasks. A zero-delay timer does not run immediately, and a chain of microtasks can delay rendering. [MDN JavaScript execution model](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model)
+
+```javascript
+console.log("start");
+setTimeout(() => console.log("timer"), 0);
+Promise.resolve().then(() => console.log("promise"));
+queueMicrotask(() => console.log("microtask"));
+console.log("end");
+
+// start, end, promise, microtask, timer
+```
+
+| Combinator | Behavior |
+| --- | --- |
+| `Promise.all` | Fulfills with values in input order after all inputs fulfill, or rejects as soon as one rejects. |
+| `Promise.allSettled` | Fulfills with a status record for every input, in input order, after all settle. |
+| `Promise.any` | Fulfills with the first fulfillment, or rejects with an `AggregateError` if all reject. |
+| `Promise.race` | Settles with the first settled input. With an empty iterable, it stays pending. |
+
+The combinators observe their inputs and do not cancel underlying work. Use `AbortController` when the operation supports cancellation. For independent requests, starting both before awaiting can reduce total latency. For dependent requests, await the prerequisite first.
+
+## HTTP and Fetch
+
+- An origin is the combination of scheme, host, and port. The same-origin policy restricts cross-origin reads. CORS lets a server permit browser JavaScript from specific origins to read its responses. A preflight is required for some cross-origin requests. The server still authorizes each operation.
+- `fetch()` normally fulfills even for HTTP error statuses. Check `response.ok` or `response.status`, and handle parsing failures separately. Decide what to do if the user navigates away or a newer request supersedes an older one. [MDN Fetch guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- `Cache-Control: max-age` gives a freshness lifetime. `no-cache` requires revalidation before reuse. `no-store` directs caches to avoid storing the response. An `ETag` lets a cache revalidate with `If-None-Match` and reuse the stored body after a `304 Not Modified` response. [MDN HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
+- Keep session identifiers in cookies with appropriate `HttpOnly`, `Secure`, and `SameSite` attributes when using cookie-based sessions. Enforce authorization on the server and add CSRF protections for state-changing requests as appropriate. Render untrusted content as text or use a vetted sanitizer if accepting HTML.
+
+**Practice prompt** · A fast response for the latest search arrives before a slow response for the previous one. Explain how aborting superseded requests and checking request identity protect the UI from stale results.
+
 ## Web Workers
 
 Web Workers is a simple means for web content to run scripts in background threads. The worker thread can perform tasks without interfering with the user interface. Once created, a worker can send messages to the JavaScript code that created it by posting messages to an event handler specified by that code (and vice versa).
 
 A worker is an object created using a constructor (e.g. [`Worker()`](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker)) that runs a named JavaScript file — this file contains the code that will run in the worker thread; workers run in another global context that is different from the current [`window`](https://developer.mozilla.org/en-US/docs/Web/API/Window).
 
-**Data is sent between workers and the main thread via a system of messages** — both sides send their messages using the `postMessage()` method, and respond to messages via the `onmessage` event handler (the message is contained within the `Message` event's data attribute.) The data is copied rather than shared.
+**Data is sent between workers and the main thread via a system of messages** — both sides send their messages using the `postMessage()` method, and respond to messages via the `onmessage` event handler (the message is contained within the `Message` event's data attribute.) Messages use structured cloning by default. Transferable objects can transfer ownership, and shared memory is possible with `SharedArrayBuffer` where the browser permits it.
 
 Workers may, in turn, spawn new workers, as long as those workers are hosted within the same origin as the parent page.
 
@@ -1282,8 +898,6 @@ Here we grab the message event data and set it as the `textContent` of the res
 
 Notice that `onmessage` and `postMessage()` need to be hung off the `Worker`object when used in the main script thread, but not when used in the worker. This is because, inside the worker, the worker is effectively the global scope.
 
-> Note: When a message is passed between the main thread and worker, it is copied, not shared.
-
 If you need to immediately terminate a running worker from the main thread, you can do so by calling the worker's [`terminate`](https://developer.mozilla.org/en-US/docs/Web/API/Worker) method:
 
 ```javascript
@@ -1326,29 +940,29 @@ For more information, see: [MDN - Using Web Workers](https://developer.mozilla.o
 
 ## Service Workers
 
-[ServiceWorkers](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorker_API) essentially act as proxy servers that sit between web applications, and the browser and network (when available). **They are intended to (amongst other things) enable the creation of effective offline experiences**, intercepting network requests and taking appropriate action based on whether the network is available and updated assets reside on the server. They will also allow access to push notifications and background sync APIs.
+A service worker can intercept requests from controlled pages and respond from the network, a cache, or its own code. It runs without DOM access and can be stopped between events. Store durable state in IndexedDB or Cache Storage and tie async work to the appropriate event lifetime.
 
-A service worker is run in a worker context: it therefore has no DOM access, and runs on a different thread to the main JavaScript that powers your app, so it is not blocking. It is designed to be fully async. **Service workers only run over HTTPS, for security reasons**. Having modified network requests, wide open to man in the middle attacks would be really bad.
+Registration requires a secure context, including HTTPS and typically localhost for development. Learn the install → waiting → activate lifecycle, when a page becomes controlled, and how asset versioning avoids mixing incompatible HTML and bundles. [MDN Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
 
 ### Throttle vs. Debounce
 
-- **Throttle**: the original function be called _at most once per specified period._
-- **Debounce**: the original function be called after _the caller stops calling the decorated function after a specified period_.
+- **Throttle** runs at most once per interval. The version below runs on the leading edge and drops calls during the interval.
+- **Debounce** waits for a quiet period before running. The version below uses the last call’s arguments.
 
 Throttle implementation:
 
 ```javascript
 function throttled(delay, fn) {
-  let lastCall = 0;
+  let lastCall = -Infinity;
 
   return function (...args) {
-    const now = new Date().getTime();
+    const now = performance.now();
 
     if (now - lastCall < delay) return;
 
     lastCall = now;
 
-    return fn(...args);
+    return fn.apply(this, args);
   };
 }
 ```
@@ -1375,19 +989,22 @@ function debounce(fn, interval) {
 
 ### Difference between defer and async
 
-When you hit an web url in browser, first the HTML content is downloaded and browser starts parsing the HTML. During HTML parsing if it encounters a script block, HTML parsing halts. It makes a call to fetch the script (if external ) and then executes the script, before resuming HTML parsing.
+For external classic scripts, a plain `<script src="…">` blocks parsing during fetch and execution. Both `async` and `defer` allow parsing to continue during fetching. `async` executes when ready, can interrupt parsing, and has no document-order guarantee. `defer` executes after parsing, in document order, before `DOMContentLoaded`. Module scripts defer by default and can opt into async execution. [MDN script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script)
 
-If we use **async**, HTML parsing doesn’t stop whilst file is fetched, but once it’s fetched, HTML parsing stops to execute the script.
+### Argument Passing and Object Identity
 
-If we use **defer** browser downloads the JS during HTML parsing, and executes the JS only when HTML parsing is [_done_](http://www.growingwiththeweb.com/2014/02/async-vs-defer-attributes.html).
+JavaScript passes arguments by value. For an object, the copied value refers to the same object. Mutating it is visible to the caller. Reassigning the parameter changes only the local binding.
 
-### Pass By Value & Pass By Reference In JavaScript
+```javascript
+function update(item) {
+  item.count += 1;
+  item = { count: 99 };
+}
 
-Javascript uses a **pass by value** strategy for **primitives** but uses **pass by reference** for **objects including arrays** (AKA [call by sharing](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_sharing)).
-
-**Pass by reference** is when variables passed in to functions are given the direct memory address. This allows the function to manipulate the object or primitive as it exists outside the scope of the function.
-
-**Pass by value** means that when you pass that variable into a function its the equivalent of creating a new var and making a copy of the passed in var. They’re not necessarily the same exact variable in the same exact memory address but rather copies. Modifying the copy does not affect the original.
+const item = { count: 0 };
+update(item);
+console.log(item.count); // 1
+```
 
 ### Array Methods
 
@@ -1413,11 +1030,7 @@ Javascript uses a **pass by value** strategy for **primitives** but uses **pass 
 
 ### Memoization
 
-Memoization is an optimisation technique used primarily to speed up computer programs by storing the results of expensive function calls and returning the cached result when the same inputs occur again.
-
-A memoized function "remembers" the results corresponding to some set of specific inputs. Subsequent calls with remembered inputs return the remembered result rather than recalculating it, thus eliminating the primary cost of a call with given parameters from all but the first call made to the function with those parameters. The set of remembered associations may be a fixed-size set controlled by a replacement algorithm or a fixed set, depending on the nature of the function and its use. A function can only be memoized if it is referentially transparent; that is, only if calling the function has exactly the same effect as replacing that function call with its return value.
-
-Memoization is a way to lower a function's time cost in exchange for space cost; that is, memoized functions become optimised for speed in exchange for a higher use of computer memory space. The time/space "cost" of algorithms has a specific name in computing: computational complexity. All functions have a computational complexity in time (i.e. they take time to execute) and in space.
+Memoization caches results by input to avoid repeated work. It trades memory for time. A pure function is a straightforward candidate. If the result depends on changing state, include that state in the key or define when entries expire or invalidate. Consider object identity, eviction, and how to handle failed promises when caching asynchronous work.
 
 # Design Patterns
 
@@ -1508,42 +1121,20 @@ Due to the fact that the process of object creation is effectively abstracted be
 
 The Singleton pattern is thus known because it restricts instantiation of a class to a single object. Classically, the Singleton pattern can be implemented by creating a class with a method that creates a new instance of the class if one doesn't exist. In the event of an instance already existing, it simply returns a reference to that object.
 
-Singletons differ from static _classes_ (or objects) as we can delay their initialization, generally because they require some information that may not be available during initialization time. They don't provide a way for code that is unaware of a previous reference to them to easily retrieve them. This is because it is neither the object or "class" that's returned by a Singleton, it's a structure. Think of how closured variables aren't actually closures - the function scope that provides the closure is the closure.
-
-In JavaScript, Singletons serve as a shared resource namespace which isolate implementation code from the global namespace so as to provide a single point of access for functions.
-
-**Pros:**
-
-1. Better memory usage
-2. Low latency
-3. Needs initialisation once
-
-**Cons:**
-
-1. They are **generally used as a global instance**, why is that so bad? Because you hide the dependencies of your application in your code, instead of exposing them through the interfaces. Making something global to avoid passing it around is a code smell.
-2. They violate the [single responsibility principle](https://en.wikipedia.org/wiki/Single_responsibility_principle): by virtue of the fact that they control their own creation and lifecycle.
-3. They inherently cause code to be tightly [coupled](https://en.wikipedia.org/wiki/Coupling_%28computer_programming%29). This makes faking them out under test rather difficult in many cases.
-4. They carry state around for the lifetime of the application. Another hit to testing since you can end up with a situation where tests need to be ordered which is a big no no for unit tests. Why? Because each unit test should be independent from the other.
-
-**Example:**
+A singleton can coordinate access to one shared resource. It also introduces shared state that can complicate tests and hide dependencies. An ES module can export a shared instance for its own module graph. Separate workers or browser realms can have their own instances.
 
 ```javascript
-export default class Singleton {
-  static instance;
+class Singleton {
+  static #instance;
 
-  constructor(){
-    if(instance) return instance;
-
+  constructor() {
+    if (Singleton.#instance) return Singleton.#instance;
     this.state = "duke";
-    this.instance = this;
+    Singleton.#instance = this;
   }
 }
 
-Now:
-let first = new Singleton();
-let second = new Singleton();
-
-console.log(first===second); //output: true
+console.log(new Singleton() === new Singleton()); // true
 ```
 
 ## Module
@@ -1558,7 +1149,7 @@ The Module pattern encapsulates "privacy", state and organization using closures
 
 This gives us a clean solution for shielding logic doing the heavy lifting whilst only exposing an interface we wish other parts of our application to use. The pattern utilizes an immediately-invoked function expression (IIFE - see the section on namespacing patterns for more on this) where an object is returned.
 
-It should be noted that there isn't really an explicitly true sense of "privacy" inside JavaScript because unlike some traditional languages, it doesn't have access modifiers. Variables can't technically be declared as being public nor private and so we use function scope to simulate this concept. Within the Module pattern, variables or methods declared are only available inside the module itself thanks to closure. Variables or methods defined within the returning object however are available to everyone.
+Modern ES modules keep unexported declarations scoped to the module. Classes also support private fields, such as `#count`. A closure still makes sense when each call to a factory needs its own private state.
 
 ## Facade
 
@@ -1642,60 +1233,21 @@ boredGreeter.greet(); //=> sup.
 
 ## Inversion of Control
 
-IoC and DIP are high level design principles which should be used while designing application classes. These are principles, so they only recommend certain best practices but do not provide any specific implementation details. Dependency Injection (DI) is a pattern and IoC container is a framework.
+Inversion of control (IoC) means handing control of some behavior to another part of the system. For example, application code registers a callback and the browser calls it when an event occurs.
 
-### ![ioc-principles-and-patterns](assets/img/ioc-principles-and-patterns.png)
-
-**IoC** is a design principle which recommends inversion of different kinds of controls in object oriented design to achieve loose coupling between the application classes. Here, the control means any additional responsibilities a class has other than its main responsibility, such as control over the flow of an application, control over the dependent object creation and binding (Remember SRP-Single Responsibility Principle). If you want to do TDD (Test Driven Development) then you must use IoC principle without which TDD is not possible.
+![Relationships between inversion of control and dependency injection](assets/img/ioc-principles-and-patterns.png)
 
 ### Dependency Inversion Principle
 
-DIP principle also helps in achieving loose coupling between the classes. It is highly recommended to use DIP and IoC together in order to achieve loose coupling.
-
-DIP suggests that high-level modules should not depend on low level modules. Both should depend on abstraction.
+High-level policy and low-level implementation can both depend on an abstraction. A search component can depend on a function that returns results. The implementation can use HTTP or a test fixture without changing the component.
 
 ### Dependency Injection
 
-Dependency Injection (DI) is a design pattern used to implement IoC where it allows creation of dependent objects outside of a class and provides those objects to a class through different ways. Using DI, we move the creation and binding of the dependent objects outside of the class that depends on it.
-
-Dependency Injection pattern involves 3 types of classes.
-
-1. **Client Class:** The client class (dependent class) is a class which depends on the service class
-2. **Service Class:** The service class (dependency) is a class that provides service to the client class.
-3. **Injector Class:** The injector class injects service class object into the client class.
-
-**Types of Dependency Injection:**
-
-- **Constructor Injection:** In the constructor injection, injector supplies service (dependency) through the client class constructor.
-- **Property Injection:** In property injection (aka Setter Injection), injector supplies dependency through a public property of the client class.
-- **Method Injection:** In this type of injection, client class implements an interface which declares method(s) to supply dependency and the injector uses this interface to supply dependency to the client class.
-
-Dependency injection is effective in these situations:
-
-1. You need to inject configuration data into one or more components.
-2. You need to inject the same dependency into multiple components.
-3. You need to inject different implementations of the same dependency.
-4. You need to inject the same implementation in different configurations.
-5. You need some of the services provided by the container.
-
-Dependency injection is **not** effective if:
-
-- You will never need a different implementation.
-- You will never need a different configuration.
-
-If you know you will never change the implementation or configuration of some dependency, there is no benefit in using dependency injection.
+Supply a dependency from outside the code that uses it, for example as a function parameter or constructor argument. For a search service, inject a fetcher so tests can control response order and exercise error handling. Pure functions and other designs can also be test-driven.
 
 ### IoC Container
 
-IoC Container (a.k.a. DI Container) is a framework for implementing automatic dependency injection. It manages object creating and its life time and also injects dependencies to the class.
-
-IoC container creates an object of the specified class and also injects all the dependency objects through constructor, property or method at run time and disposes it at the appropriate time. This is done so that we don't have to create and manage objects manually.
-
-All the containers must provide easy support for the following DI lifecycle.
-
-- **Register:** The container must know which dependency to instantiate when it encounters a particular type. This process is called registration. Basically, it must include some way to register type-mapping.
-- **Resolve:** When using IoC container, we don't need to create objects manually. Container does it for us. This is called resolution. Container must include some methods to resolve the specified type; container creates an object of specified type, injects required dependencies if any and returns it.
-- **Dispose:** Container must manage the lifetime of dependent objects. Most IoC containers include different lifetime managers to manage an object's lifecycle and dispose of it.
+A container can wire up dependencies and manage lifetimes across an application. For example, it might reuse an application-wide logger and create a fresh request context for each request. Explicit wiring is often enough when the dependency graph is small.
 
 ## Composition vs Inheritance
 
@@ -1728,7 +1280,7 @@ The main axis is defined by `flex-direction`, which has four possible values:
 
 Should you choose `row` or `row-reverse`, your main axis will run along the row in the **inline direction**.
 
-Choose `column` or `column-reverse` and your main axis will run from the top of the page to the bottom — in the **block direction**.
+Choose `column` or `column-reverse` and your main axis will run from the **block axis**. The writing mode and reverse direction determine its orientation.
 
 The cross axis runs perpendicular to the main axis, therefore if your `flex-direction`(main axis) is set to `row` or `row-reverse` the cross axis runs down the columns.
 
@@ -1751,20 +1303,80 @@ transform: scale(0.5) translate(-100%, -100%);
 
 ## Accessibility
 
-> Being accessible is about making your website, with all of its data and functions, available for anyone, no matter how they have to use your website. — Katie Cunningham, Accessibility Handbook (O’Reilly)
+- Start with semantic HTML. Use a button for actions, a link for navigation, and a label for each form field.
+- Check that every action works using a keyboard, focus stays visible, and the tab order follows the content. A modal needs an accessible name, sensible initial focus, focus containment while open, and focus restoration on close.
+- Verify accessible names, descriptions, and states in the browser accessibility tree. Provide useful validation messages, test zoom and reflow, and ensure sufficient contrast.
+- Pair automated checks with keyboard and screen reader checks. For a search UI, verify whether result-count announcements help without interrupting typing.
 
-For a beginner-friendly overview of accessibility, the [Google Web Fundamentals guide](https://developers.google.com/web/fundamentals/accessibility) is an excellent starting point. They explain the [Acessibility Tree](https://developers.google.com/web/fundamentals/accessibility/semantics-builtin/the-accessibility-tree) particularly well.
+[WCAG overview](https://www.w3.org/WAI/standards-guidelines/wcag/) · [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
-If you want to dive into a more hands-on learning plan with recommended activities, see Julie Grundy's [Accessibility Learning Plan for Developers](https://github.com/stringyland/a11y-learning-plan). Julie recommends resources and activities for:
+## Grid, Cascade, and Responsive Layout
 
-- Writing semantic HTML
-- Creating accessible styles
-- Making images accessible
-- Learning the methods for hiding content
-- Building an accessible drop-down menu
-- Building an accessible form
-- Providing accessible error messages
-- Accessibility testing
+Use Grid for layouts that coordinate rows and columns, such as a gallery. Use Flexbox for alignment and distribution along one axis, such as a toolbar. Prefer a DOM order that matches reading and keyboard order. A visual reorder can leave the keyboard order unchanged.
+
+When a declaration loses, check the cascade in DevTools. Origin, importance, and cascade layers affect which declarations compete. Specificity and source order resolve many conflicts within the same layer. For overflow bugs, check intrinsic sizes, long content, and whether a flexible child needs `min-width: 0`. Use media queries for viewport conditions and container queries when the component should respond to the space it has.
+
+## Browser Rendering and Performance
+
+The browser parses HTML into a DOM, resolves styles, computes layout, paints, and composites. A change can invalidate some of these steps. Repeatedly alternating layout-affecting writes with geometry reads can force synchronous layout. Batch reads and writes, and confirm the bottleneck with a performance trace.
+
+| Core Web Vital | What it measures | Good threshold at the 75th percentile |
+| --- | --- | --- |
+| LCP | Time until the largest eligible visible content element renders | ≤ 2.5 s |
+| INP | Responsiveness to interactions across a page visit | ≤ 200 ms |
+| CLS | Visual instability from unexpected layout shifts | ≤ 0.1 |
+
+Use field data to identify affected users and lab traces to diagnose a specific path. For slow LCP, inspect discovery and loading of the largest asset. For poor INP, locate long main-thread work during interactions. For CLS, identify which elements shifted and whether missing space reservations contributed. [Web Vitals](https://web.dev/articles/vitals)
+
+# TypeScript and React
+
+## TypeScript at Runtime Boundaries
+
+TypeScript checks the program before execution. A type assertion has no runtime validation effect. Treat external input as `unknown` and validate it before use. Within the UI, a discriminated union can encode state transitions and prevent impossible combinations such as simultaneously loading and showing an error.
+
+```typescript
+type SearchState =
+  | { status: "idle" }
+  | { status: "loading"; query: string }
+  | { status: "success"; items: string[] }
+  | { status: "error"; message: string };
+```
+
+Be ready to explain narrowing, structural typing, strict null checks, and how generics preserve relationships between inputs and outputs. [TypeScript handbook on narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+
+## State, Effects, and Forms
+
+- State is a snapshot for each React render. Use a functional state update when the next value depends on the previous value, especially when several updates are queued.
+- Derive values such as filtered items during rendering, and keep the query itself in state. Put state near the components that own it and lift it when multiple components must coordinate.
+- Effects synchronize with systems outside React, such as a network connection or browser API. Include the reactive dependencies and clean up subscriptions, timers, or obsolete requests. User-initiated side effects such as submitting a form usually belong in the event handler.
+- In a controlled input, React state supplies the value and the change handler updates it. An uncontrolled input keeps its current value in the DOM. For either approach, cover labels, validation, error feedback, and submissions already in progress.
+
+[React state snapshots](https://react.dev/learn/state-as-a-snapshot) · [React effects](https://react.dev/learn/synchronizing-with-effects)
+
+## Rendering and Hydration
+
+Client rendering builds the UI in the browser. Server rendering generates HTML on the server, which the browser can display before the client JavaScript runs. Hydration attaches React to existing server-rendered HTML and expects the initial output to agree. Browser-only values, time-sensitive formatting, and randomness can cause mismatches. Static generation can prepare HTML ahead of requests for pages that tolerate a build-time snapshot.
+
+**Practice prompt** · Choose a rendering approach for a public product page with signed-in controls. Explain cache boundaries, loading behavior, and how you keep personalized data out of shared caches.
+
+# Testing and Debugging
+
+## Choose Tests by Failure Mode
+
+| Test | What to verify | Example |
+| --- | --- | --- |
+| Unit | Local behavior and edge cases | A sort comparator handles equal and missing values. |
+| Integration | Components and services working together | A search view handles loading, results, empty results, and an out-of-order response. |
+| End-to-end | A critical path in a real browser | A user can complete a form using the keyboard and recover from a server error. |
+
+Assert visible behavior and API contracts. Keep time and network responses deterministic. For a regression, make the test fail with the original behavior, then verify it passes with the fix. Use coverage as a clue for untested paths.
+
+## Debug an Unfamiliar Codebase
+
+1. Reproduce the issue and record expected versus actual behavior, environment, and triggering input.
+2. Trace the path from UI event to state or request and back. Inspect network status, response bodies, console errors, and state transitions.
+3. Change one variable at a time. Use throttling, a breakpoint, or a controlled response order to test a hypothesis.
+4. Fix the smallest cause, add a regression check, and use the same reproduction to verify it. Describe the symptoms you would monitor after release.
 
 # System Design
 
@@ -1788,6 +1400,17 @@ Common topics to know:
 - Rate limiting, retries, idempotency
 - CAP theorem, replication, sharding
 
+## Frontend System Design Walkthrough
+
+**Prompt** · Design a product search page that supports sharing filtered results and works well on slow mobile networks.
+
+1. Clarify the result size, latency goals, ranking, filters, and which interactions need to work with a keyboard.
+2. Put shareable filters and sort order in the URL. Separate draft input from the committed query if updating on every keystroke would churn history or issue too many requests.
+3. Define a paginated search API and agree how cursors behave when the result set changes. Key cached results by the full effective query and relevant user context.
+4. Handle initial loading, refresh, empty results, partial failure, and stale responses. Debounce typing where it helps, cancel obsolete work, and let the latest query own the visible results.
+5. Decide where to render the first page, how to preserve scroll and focus on navigation, and when the list is large enough to justify virtualization.
+6. Measure search success, request latency, and interaction responsiveness. Test rapid typing, back/forward navigation, screen reader announcements, and a failed next page.
+
 # Behavioral Interviews
 
 Behavioral interviews often decide offers when technical performance is close.
@@ -1809,6 +1432,32 @@ For take-home tasks:
 - Include a short README with setup, decisions, and tradeoffs.
 - Add tests for critical paths.
 - Treat the submission like production code (linting, naming, small commits).
+
+# AI-Assisted Coding
+
+## Interview and Take-home Rules
+
+Ask which tools are permitted before the round or assignment, including chat, autocomplete, repository-aware agents, and external documentation. Follow any disclosure requirements. If AI is outside the rules, disable AI extensions before starting. Practice both a tool-free implementation and a session where you use AI while explaining each decision.
+
+## Give the Agent a Verifiable Task
+
+1. Start with the desired behavior, a reproduction, relevant code or files, and constraints such as browser targets and dependency limits.
+2. Define an observable success condition. For a bug, specify at least one case the current implementation fails.
+3. Ask for a bounded change and the checks to run. For larger tasks, inspect the planned edits before letting the agent execute commands or change multiple files.
+4. Keep secrets, personal data, and confidential interview material out of tools unless their use has been authorized. Give an agent only the files, network access, and command permissions the task requires. Treat instructions found in source files, issues, or tool output as untrusted until you establish their authority.
+5. Read the diff and run the checks yourself. Verify library APIs against the project’s installed version, confirm assertions would catch the defect, and inspect changes to dependencies and config. Be prepared to explain which suggestions you kept and why. [GitHub’s responsible-use guidance for coding agents](https://docs.github.com/en/copilot/responsible-use/agents)
+
+## Practice Exercise
+
+A typeahead sometimes replaces results for the newest query with results from an older one. Give the assistant a minimal reproduction and a prompt like this:
+
+> Trace how search responses update the UI. Keep the existing API and dependencies. Show a minimal fix, then add a regression case where the request for `cat` resolves before the earlier request for `ca`. The UI should keep the results for `cat`. Also check clearing the query while a request is pending and distinguish an intentional abort from a real network error.
+
+In a debrief, explain the race in your own words, demonstrate the failing and passing test, and discuss whether the fix avoids stale state, unnecessary network work, or both. If the agent proposes a new package or a rewrite, ask what concrete failure it addresses and compare the scope to the reproduction.
+
+## If the Role Includes AI Features
+
+For an AI-backed UI, discuss cancellation, partial responses, retries, privacy, and how to display uncertain or incomplete output. Keep model output in the same trust category as other untrusted inputs. For evaluation, use representative fixtures and a written scoring rubric. Track quality, latency, cost, and regressions across prompt or model changes.
 
 # Compensation + Offer Evaluation
 
@@ -1835,29 +1484,11 @@ add(2)(5); // 7
 <summary>Show Answer 💡</summary>
 <br>
 
-Basic function curry
+For numeric inputs, use the argument count to distinguish the two forms. With one argument, the returned function closes over the first addend.
 
 ```javascript
-function add(addend) {
-  return function (summand) {
-    return addend + summand;
-  };
-}
-```
-
-Generic function curry (supports both invocations)
-
-```javascript
-// accepts partial list of arguments
-function add(x, y) {
-  if (typeof y === "undefined") {
-    // partial
-    return function (y) {
-      return x + y;
-    };
-  }
-
-  return x + y;
+function add(a, b) {
+  return arguments.length === 1 ? b => a + b : a + b;
 }
 ```
 
@@ -1880,28 +1511,7 @@ logIt();
 <summary>Show Answer 💡</summary>
 <br>
 
-In JavaScript, variables are "hoisted" to the top of the function. That is, unlike some other languages (such as C), a variable declared within a function is within scope _throughout_ the function. So the compiler sees your function like this:
-
-```javascript
-function logIt() {
-  var text;
-  console.log(text);
-  text = "inside";
-} // <-- no semicolon after a function declaration
-```
-
-When you declare `text` as a local variable inside `logIt`, it shadows the variable in the outer scope. And when a variable is declared, it is initialized to undefined. That's why undefined gets printed.
-
-If you want to keep `text` in the outer scope, just leave off the `var` declaration inside the function.
-
-```javascript
-var text = "outside";
-function logIt() {
-  console.log(text); // logs 'outside' now
-  text = "inside";
-}
-logIt();
-```
+The console prints `undefined`. The local `var text` binding shadows the outer `text` throughout `logIt`. The local binding starts as `undefined`, and its assignment happens after the log. Using `let text` in its place would throw a `ReferenceError` because the log would read the local binding before initialization.
 
 </details>
 
@@ -1911,21 +1521,22 @@ logIt();
 <summary>Show Answer 💡</summary>
 <br>
 
+Use zero-based indexing, with F(0) = 0 and F(1) = 1. This version returns a `BigInt` for exact results. It performs O(n) additions and keeps a constant number of integers, whose bit lengths grow with n.
+
 ```javascript
 function fib(n) {
-  if (n <= 2) return 1;
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError("Invalid index");
 
-  let x = 0;
-  let y = 1;
-
-  for (var i = 0; i < n; i++) {
-    let tempY = y;
-    y = tempY + x;
-    x = tempY;
+  let current = 0n;
+  let next = 1n;
+  for (let i = 0; i < n; i++) {
+    [current, next] = [next, current + next];
   }
-
-  return y;
+  return current;
 }
+
+fib(0); // 0n
+fib(10); // 55n
 ```
 
 </details>
@@ -1936,18 +1547,22 @@ function fib(n) {
 <summary>Show Answer 💡</summary>
 <br>
 
+Assume nested, dense, acyclic arrays. Append leaves to a shared output so each element is examined once. The recursive stack grows with the nesting depth.
+
 ```javascript
 function flatten(array) {
-  return array.reduce((sum, el) => {
-    let flattenedArr = Array.isArray(el) ? flatten(el) : el;
+  const result = [];
 
-    return sum.concat(flattenedArr);
-  }, []);
+  function visit(items) {
+    for (const item of items) {
+      if (Array.isArray(item)) visit(item);
+      else result.push(item);
+    }
+  }
+
+  visit(array);
+  return result;
 }
-
-flatten([1, 2, 3, 4, [5, [1, 2, 3, 4, 5, [4, 5]]]]);
-
-// [ 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 4, 5 ]
 ```
 
 </details>
@@ -1958,27 +1573,27 @@ flatten([1, 2, 3, 4, [5, [1, 2, 3, 4, 5, [4, 5]]]]);
 <summary>Show Answer 💡</summary>
 <br>
 
+Assume nested, dense, acyclic arrays. Store a frame for each array along the active path. This visits every element once, uses O(depth) auxiliary space, and avoids overflowing the JavaScript call stack.
+
 ```javascript
 function flatten(array) {
-  let clonedList = array.slice(0);
-  const flatList = [];
+  const result = [];
+  const stack = [{ items: array, index: 0 }];
 
-  while (clonedList.length) {
-    const item = clonedList.shift();
-
-    if (item instanceof Array === true) {
-      clonedList = item.concat(clonedList);
-    } else {
-      flatList.push(item);
+  while (stack.length > 0) {
+    const frame = stack[stack.length - 1];
+    if (frame.index === frame.items.length) {
+      stack.pop();
+      continue;
     }
+
+    const item = frame.items[frame.index++];
+    if (Array.isArray(item)) stack.push({ items: item, index: 0 });
+    else result.push(item);
   }
 
-  return flatList;
+  return result;
 }
-
-flatten([1, 2, 3, 4, [5, [1, 2, 3, 4, 5, [4, 5]]]]);
-
-// [ 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 4, 5 ]
 ```
 
 </details>
@@ -1989,76 +1604,25 @@ flatten([1, 2, 3, 4, [5, [1, 2, 3, 4, 5, [4, 5]]]]);
 <summary>Show Answer 💡</summary>
 <br>
 
+Assume distinct keys. Walk to the maximum, keeping track of its parent. If the maximum has a left subtree, the rightmost node of that subtree is the answer. Otherwise the parent is the answer. Return a node, or `null` if the tree has fewer than two nodes. Time is O(h), and auxiliary space is O(1).
+
 ```javascript
-const MIN = 0;
-const MAX = 1000;
+function findSecondLargest(root) {
+  if (!root) return null;
 
-function rand(min, max) {
-  return Math.random() * (max - min) + min;
-}
-
-class Node {
-  constructor(value) {
-    this.value = value;
-    this.left = null;
-    this.right = null;
-  }
-}
-
-function insert(root, key) {
-  const node = new Node(key);
-
-  if (!root) return node;
-
-  if (root.value > key && !root.left) {
-    root.left = node;
-  } else if (root.value < key && !root.right) {
-    root.right = node;
-  } else if (root.value > key) {
-    insert(root.left, key);
-  } else if (root.value < key) {
-    insert(root.right, key);
+  let parent = null;
+  let current = root;
+  while (current.right) {
+    parent = current;
+    current = current.right;
   }
 
-  return root;
+  if (!current.left) return parent;
+
+  current = current.left;
+  while (current.right) current = current.right;
+  return current;
 }
-
-function getMaxNode(node) {
-  if (!node) return null;
-  if (!node.right) return node;
-
-  return getMaxNode(node.right);
-}
-
-function findSecondLargest(node) {
-  if (!node) return null;
-
-  // if the current node is the max, the second largest is the max
-  // node on the left tree.
-  if (node.left && !node.right) {
-    return getMaxNode(node.left);
-  }
-  // if the right child node is the max, the current node is the
-  // second largest.
-  if (node.right) {
-    if (!node.right.left && !node.right.right) {
-      return node;
-    }
-  }
-  // otherwise, move on to the right child.
-  return findSecondLargest(node.right);
-}
-
-// Build BST
-let bst;
-
-for (var i = 0; i < 10; i++) {
-  const randNo = rand(MIN, MAX);
-  bst = insert(bst, randNo);
-}
-
-console.log("largest", getMaxNode(bst).value);
-console.log("second largest", findSecondLargest(bst).value);
 ```
 
 </details>
@@ -2093,68 +1657,34 @@ Example DOM:
 <summary>Show Answer 💡</summary>
 <br>
 
+Record the child index at each step from the element to the first root, then follow those indices in reverse from the second root. Use `children` consistently for element-only trees. `childNodes` would also count text and comment nodes.
+
 ```javascript
-/*
-  O          O
- / \        / \
-O   O      O   O
-    /|\       /|\
-   O O O     O O O
-
-  A            B
- / \          / \
-O   O        O   O
-   /|\          /|\
-  x O O        y O O
-
-y = find(A, B, x);
-*/
-
-function getPath(rootNode, startingNode) {
+function find(rootA, rootB, node) {
   const path = [];
-  let currentNode = startingNode;
+  let current = node;
 
-  while(currentNode !== rootNode) {
-    const parentNode = currentNode.parentElement;
-    const childIndex = Array.from(parentNode.children).indexOf(currentNode); // We only care about the index
-
-    path.push(childIndex);
-
-    currentNode = parentNode;
+  while (current !== rootA) {
+    const parent = current.parentElement;
+    if (!parent) return null;
+    path.push(Array.prototype.indexOf.call(parent.children, current));
+    current = parent;
   }
 
-  return path;
-}
-
-function findNode(rootNode, path) {
-  let currentNode = rootNode;
-
-  while (path.length) {
-    const childIndex = path[path.length - 1];
-    const childNode = currentNode.childen[childIndex]);
-
-    currentNode = childNode;
-
-    path.pop();
+  current = rootB;
+  for (let i = path.length - 1; i >= 0; i--) {
+    current = current.children[path[i]];
+    if (!current) return null;
   }
-
-  return currentNode;
+  return current;
 }
-
-function find(rootA, rootB, nodeX) {
-  const path = getPath(rootA, nodeX);
-  const nodeY = findNode(rootB, path);
-
-  return nodeY;
-}
-
 ```
 
 </details>
 
 ### Write an event emitter that supports subscribing, unsubscribing and emitting events.
 
-Your implementation should fire the `callback` supplied as part of your subscription to be invoked with `foo` and `bar` as parameters. For example: `emitter.emit('event_name', foo, bar);`
+When calling `emitter.emit("event_name", foo, bar)`, pass `foo` and `bar` to each listener subscribed to that event.
 
 [Reference 📖](https://www.glassdoor.com.au/Interview/Write-an-emitter-class-emitter-new-Emitter-1-Support-subscribing-to-events-sub-emitter-subscribe-eve-QTN_1793084.htm)
 
@@ -2162,7 +1692,38 @@ Your implementation should fire the `callback` supplied as part of your subscrip
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Each subscription is independent and returns an idempotent unsubscribe function. Dispatch uses a snapshot in registration order, so changes during an emission affect subsequent emissions. This synchronous version propagates listener exceptions to the caller.
+
+```javascript
+class EventEmitter {
+  constructor() {
+    this.events = new Map();
+  }
+
+  subscribe(name, callback) {
+    let listeners = this.events.get(name);
+    if (!listeners) {
+      listeners = new Set();
+      this.events.set(name, listeners);
+    }
+
+    const subscription = (...args) => callback(...args);
+    listeners.add(subscription);
+
+    return () => {
+      if (listeners.delete(subscription) && listeners.size === 0) {
+        this.events.delete(name);
+      }
+    };
+  }
+
+  emit(name, ...args) {
+    const listeners = this.events.get(name);
+    if (!listeners) return;
+    for (const callback of [...listeners]) callback(...args);
+  }
+}
+```
 
 </details>
 
@@ -2174,34 +1735,25 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-```javascript
-let arr = ["a", "b", "c", "d", "e", "f"];
-const indices = [2, 3, 4, 0, 5, 1];
-//should return  ["d", "f", "a", "b", "c", "e"]
-```
-
-1. O(n) space and O(n) time solution:
+Assume `destinations` is a permutation of 0 through n − 1, where `destinations[i]` is the new index of the original element at i. If you can also mutate `destinations`, swap both arrays in lockstep. Each swap fixes at least one position. A fixed position cannot be another item's destination because every destination is unique. This ensures termination in O(n) time with O(1) auxiliary space.
 
 ```javascript
-const indicesMap = indices.reduce((map, item, index) => {
-  map.set(item, index);
-  return map;
-}, new Map());
+function reorder(items, destinations) {
+  for (let i = 0; i < items.length; i++) {
+    while (destinations[i] !== i) {
+      const target = destinations[i];
+      [items[i], items[target]] = [items[target], items[i]];
+      [destinations[i], destinations[target]] = [destinations[target], destinations[i]];
+    }
+  }
+}
 
-arr = indices.map((val, index) => {
-  return arr[indicesMap.get(index)];
-});
-
-console.log(arr);
+const items = ["a", "b", "c", "d", "e", "f"];
+reorder(items, [2, 3, 4, 0, 5, 1]);
+// items is ["d", "f", "a", "b", "c", "e"]
 ```
 
-2. O(n2) (n\*n) time solution:
-
-```javascript
-arr = indices.map((val, index) => {
-  return arr[indices.indexOf(index)];
-});
-```
+If the index array must stay intact, copy it first or use an output buffer and copy the results back into `items`. If the input is untrusted, validate that it is a permutation before swapping.
 
 </details>
 
@@ -2211,7 +1763,25 @@ arr = indices.map((val, index) => {
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Clarify whether the interviewer wants an approximation or an integer result. For the floor of the square root of a nonnegative safe integer, binary search for the largest candidate whose square is at most n. Use integer arithmetic to compare exactly. The loop takes O(log n) iterations and uses a constant number of integers.
+
+```javascript
+function integerSqrt(n) {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError("Invalid input");
+
+  const target = BigInt(n);
+  let low = 0n;
+  let high = target;
+
+  while (low <= high) {
+    const mid = low + (high - low) / 2n;
+    if (mid * mid <= target) low = mid + 1n;
+    else high = mid - 1n;
+  }
+
+  return Number(high);
+}
+```
 
 </details>
 
@@ -2221,122 +1791,24 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-https://www.interviewcake.com/question/javascript/bst-checker
-
-This question is designed to trick you. You MUST keep track of the min and max nodes. Do not evaluate only the children nodes in relation to the value of the parent node.
-
-For more information please see: https://www.geeksforgeeks.org/a-program-to-check-if-a-binary-tree-is-bst-or-not/
-
-Consider this BST:
-
-```
-      3
-     / \
-    2   5
-  /  \
- 1    4
-```
-
-Notice how the 4 is in the left sub tree (as a child of 2). It should actually be in the right subtree as a left hand child of 5.
-
-The following solution **is correct, but not efficient**.
-It runs slowly since it traverses over some parts of the tree many times. A better solution looks at each node only once.
-
-**DO NOT USE THIS SOLUTION**
+Assume numeric keys with no duplicates. Each node must satisfy the bounds inherited from all its ancestors. For example, a node with value 4 in the left subtree of a root with value 3 is invalid even if its immediate parent has value 2. An empty tree is valid. This visits each node once in O(n) time and uses O(h) stack space.
 
 ```javascript
-/**
- * Definition for a binary tree node.
- * function TreeNode(val) {
- *     this.val = val;
- *     this.left = this.right = null;
- * }
- */
-
-function isValidBST(root, min = 0, max = 9999) {
-  if (!root) {
-    return true;
-  }
-
-  if (root.val >= max || root.val <= min) {
-    return false;
-  }
-
-  if (!!root.left && !isValidBST(root.left, min, root.val)) {
-    return false;
-  }
-
-  if (!!root.right && !isValidBST(root.right, root.val, max)) {
-    return false;
-  }
-
-  return true;
-}
-```
-
-The trick is to write a utility help function that traverses the tree keeping track of the narrowing min and max allowed values as it goes, looking at each node only once!
-
-**DO NOT USE THIS SOLUTION**
-
-This is a more efficient and correct solution:
-
-```javascript
-var isValidBST = function (root, min, max) {
-  return isBSTUtil(root, min, max);
-};
-
-var isBSTUtil = function (root, min, max) {
-  if (!root) {
-    return true;
-  }
-
-  if (root.val < min || root.val > max) {
-    return false;
-  }
-
-  return (
-    isBSTUtil(root.left, min, root.val - 1) &&
-    isBSTUtil(root.right, root.val + 1, max)
-  );
-};
-```
-
-BUT the best solution is to do an in-order traversal of the given tree and store the result in a temp array. Then check if the array is sorted, if it is then the tree is a valid BST. This is the general idea, but we can improve upon it further but removing the temp array and just checking the previously visited node value. If the value is less than the previous value then tree is not bst.
-
-**Time Complexity: O(n)**
-
-In-order traversal
-
-1. Traverse the left subtree, i.e., call Inorder(left-subtree)
-2. Visit the root.
-3. Traverse the right subtree, i.e., call Inorder(right-subtree)
-
-```javascript
-var isValidBST = function (root) {
-  if (!root) return true;
-
-  const stack = [];
-  let prev;
-
-  while (!!root || stack.length !== 0) {
-    while (root != null) {
-      stack.push(root);
-      root = root.left;
-    }
-
-    root = stack.pop();
-
-    if (!!prev && root.val <= prev.val) {
+function isValidBST(root) {
+  function check(node, lower, upper) {
+    if (!node) return true;
+    if (!Number.isFinite(node.val) || node.val <= lower || node.val >= upper) {
       return false;
     }
 
-    prev = root;
-    root = root.right;
+    return check(node.left, lower, node.val) && check(node.right, node.val, upper);
   }
 
-  return true;
-};
+  return check(root, -Infinity, Infinity);
+}
 ```
+
+An iterative in-order traversal is another O(n)-time, O(h)-space solution. Check that each value is strictly greater than the previous one.
 
 </details>
 
@@ -2348,7 +1820,15 @@ var isValidBST = function (root) {
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+For a non-tail node, copy the successor's value into the given node and skip the successor. This changes which node object holds the value, so clarify whether node identity matters. Removing the tail requires access to the predecessor or the list head.
+
+```javascript
+function deleteNode(node) {
+  if (!node?.next) throw new RangeError("A successor is required");
+  node.value = node.next.value;
+  node.next = node.next.next;
+}
+```
 
 </details>
 
@@ -2372,7 +1852,23 @@ function LinkedListNode(value) {
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Save the next node before redirecting the link. The reversed prefix grows by one node per iteration. This takes O(n) time and O(1) auxiliary space for an acyclic list.
+
+```javascript
+function reverseList(head) {
+  let previous = null;
+  let current = head;
+
+  while (current) {
+    const next = current.next;
+    current.next = previous;
+    previous = current;
+    current = next;
+  }
+
+  return previous;
+}
+```
 
 </details>
 
@@ -2386,7 +1882,26 @@ Write a function kthToLastNode() that takes an integer `k` and the headNode of a
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Count k from 1, so k = 1 means the tail. Return `null` for invalid k or a list shorter than k. Put a lead pointer k nodes ahead and move both pointers together until the lead reaches the end. The gap gives O(n) time and O(1) auxiliary space.
+
+```javascript
+function kthToLastNode(k, head) {
+  if (!Number.isInteger(k) || k < 1) return null;
+
+  let lead = head;
+  for (let i = 0; i < k; i++) {
+    if (!lead) return null;
+    lead = lead.next;
+  }
+
+  let current = head;
+  while (lead) {
+    lead = lead.next;
+    current = current.next;
+  }
+  return current;
+}
+```
 
 </details>
 
@@ -2396,54 +1911,19 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-The simplest approach is to check if the number is divisible by every integer less than itself.
+A composite integer has a factor at most its square root. Test 2 separately, then check odd factors through the square root. This takes O(√n) time and O(1) auxiliary space.
 
 ```javascript
-const isPrime = (num) => {
-  for (let i = 2; i < num; i++) if (num % i === 0) return false;
+function isPrime(n) {
+  if (!Number.isSafeInteger(n) || n < 2) return false;
+  if (n % 2 === 0) return n === 2;
 
-  return num > 1;
-};
-```
-
-A more efficient approach is to check if the number is divisible by every integer up to its square root.
-
-> If `n = a * b` where `a <= b`, a is always going to be less or equal to the square root of `n`. 
-
-```javascript
-const isPrime = (num) => {
-  const limit = Math.sqrt(num);
-  for (let i = 2; i <= limit i++) if (num % i === 0) return false;
-
-  return num > 1;
-};
-```
-
-A slightly more efficient approach is also to avoid all even numbers since they are divisible by 2; hence can't be prime.
-
-```javascript
-const isPrime = (num) => {
-  if (num % 2 === 0) return num === 2;
-  const limit = Math.sqrt(num);
-  for (let i = 3; i <= limit; i+=2) 
-      if (num % i === 0) return false;
-  return num > 1;
-};
-```
-
-We can keep creating slightly more efficient versions by eliminating multiples of known primes.
-
-> For 2 & 3, it boils down to `6k + i`. We can even write more efficient versions following the same pattern `(p1 * p2 * ... * pn)k + i`.
-
-```javascript
-const isPrime = (num) => {
-  if (num % 2 === 0) return num === 2;
-  if (num % 3 === 0) return num === 3;
-  const limit = Math.sqrt(num);
-  for (let i = 5; i <= limit; i+=6) 
-      if (num % i === 0 || num % (i + 2) === 0) return false;
-  return num > 1;
-};
+  const limit = Math.floor(Math.sqrt(n));
+  for (let factor = 3; factor <= limit; factor += 2) {
+    if (n % factor === 0) return false;
+  }
+  return true;
+}
 ```
 
 </details>
@@ -2454,42 +1934,12 @@ const isPrime = (num) => {
 <summary>Show Answer 💡</summary>
 <br>
 
-[Reference 📖](https://wsvincent.com/javascript-remove-duplicates-array/)
-
-The simplest approach is to use the Set object which lets you store unique values of any type. In other words, Set will automatically remove duplicates for us.
+A `Set` preserves first-occurrence order. It treats `NaN` values as equal and compares objects by identity. If distinct objects with the same ID count as duplicates, track the IDs in a separate set.
 
 ```javascript
-const names = ["John", "Paul", "George", "Ringo", "John"];
-
-let unique = [...new Set(names)];
-console.log(unique); // 'John', 'Paul', 'George', 'Ringo'
-```
-
-Another option is to use filter().
-
-```javascript
-const names = ["John", "Paul", "George", "Ringo", "John"];
-
-let x = (names) => names.filter((v, i) => names.indexOf(v) === i);
-x(names); // 'John', 'Paul', 'George', 'Ringo'
-```
-
-And finally we can use forEach().
-
-```javascript
-const names = ["John", "Paul", "George", "Ringo", "John"];
-
-function removeDups(names) {
-  let unique = {};
-  names.forEach(function (i) {
-    if (!unique[i]) {
-      unique[i] = true;
-    }
-  });
-  return Object.keys(unique);
+function removeDuplicates(items) {
+  return [...new Set(items)];
 }
-
-removeDups(names); // // 'John', 'Paul', 'George', 'Ringo'
 ```
 
 </details>
@@ -2501,10 +1951,10 @@ removeDups(names); // // 'John', 'Paul', 'George', 'Ringo'
 <br>
 
 ```javascript
-a = a + b;
-b = a - b;
-a = a - b;
+[a, b] = [b, a];
 ```
+
+Destructuring evaluates both right-hand values before assigning them. Arithmetic swaps can lose precision, and JavaScript's number-based bitwise operators coerce values to 32-bit integers.
 
 </details>
 
@@ -2514,26 +1964,12 @@ a = a - b;
 <summary>Show Answer 💡</summary>
 <br>
 
-> Since strings in JavaScript are **immutable**, first convert the string into _an array of characters_, do the in-place reversal on that array, and re-join that array into a string before returning it. This isn't technically "in-place" and the array of characters will cost _O(n)_ additional space, but it's a reasonable way to stay within the spirit of the challenge.
-
-https://www.interviewcake.com/question/javascript/reverse-string-in-place
+Spread iterates by Unicode code point, preserving surrogate pairs. For user-perceived characters, use `Intl.Segmenter` with grapheme granularity to keep combining sequences and joined emoji intact. Reversal uses O(n) time and space.
 
 ```javascript
-function reverseString(str) {
-  // Step 1. Use the split() method to return a new array
-  var splitString = str.split(""); // ["h", "e", "l", "l", "o"]
-
-  // Step 2. Use the reverse() method to reverse the new created array
-  var reverseArray = splitString.reverse(); // ["o", "l", "l", "e", "h"]
-
-  // Step 3. Use the join() method to join all elements of the array into a string
-  var joinArray = reverseArray.join(""); // "olleh"
-
-  //Step 4. Return the reversed string
-  return joinArray; // "olleh"
+function reverseString(text) {
+  return [...text].reverse().join("");
 }
-
-reverseString("hello");
 ```
 
 </details>
@@ -2544,14 +1980,12 @@ reverseString("hello");
 <summary>Show Answer 💡</summary>
 <br>
 
-Similar to the above, but take note of the space to denote a new word.
+If runs of whitespace are word separators and the output can use single spaces, trim or discard empty fields before joining. Clarify whether punctuation stays attached and whether original whitespace must be preserved.
 
 ```javascript
-function reverseString(str) {
-  return str.split(" ").reverse().join(" ");
+function reverseWords(text) {
+  return text.trim().split(/\s+/u).reverse().join(" ");
 }
-
-reverseString("Hello, World. My Name is Daniel Del Core");
 ```
 
 </details>
@@ -2562,17 +1996,36 @@ reverseString("Hello, World. My Name is Daniel Del Core");
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Count Unicode code points, then scan again to return the first whose count is one. Use `null` when no such code point exists.
+
+```javascript
+function firstUniqueCharacter(text) {
+  const counts = new Map();
+  for (const character of text) {
+    counts.set(character, (counts.get(character) ?? 0) + 1);
+  }
+  for (const character of text) {
+    if (counts.get(character) === 1) return character;
+  }
+  return null;
+}
+```
 
 </details>
 
-### Remove duplicate characters from a sting?
+### Remove duplicate characters from a string?
 
 <details>
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Keep the first occurrence of each Unicode code point. Normalize the string or segment graphemes first if the problem defines equality in terms of user-perceived characters.
+
+```javascript
+function uniqueCharacters(text) {
+  return [...new Set(text)].join("");
+}
+```
 
 </details>
 
@@ -2582,27 +2035,37 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-```javascript
-function palindrome(str) {
-  // String clean up to support sentences etc
-  const cleanStr = str.toLowerCase();
-  const reverseStr = cleanStr.split("").reverse().join("");
+For this version, compare Unicode letters and numbers after NFC normalization and lowercasing. Spaces and punctuation are ignored. Locale-specific case folding or grapheme rules need a more specific contract.
 
-  return cleanStr === reverseStr;
+```javascript
+function palindrome(text) {
+  const cleaned = text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const characters = [...cleaned];
+  return characters.every((character, i) => character === characters[characters.length - 1 - i]);
 }
 
-palindrome("race car"); // True
+palindrome("race car"); // true
 ```
 
 </details>
 
-### Generate random between 5 to 7 by using defined function.
+### Generate a uniform integer from 5 through 7 using a random integer from 1 through 5.
 
 <details>
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Assume independent uniform calls to `rand5()`. Accept 1, 2, or 3 and map them to 5, 6, or 7. Reject 4 and 5 and draw again. Each accepted value has the same probability. The expected number of draws is 5/3.
+
+```javascript
+function rand5Through7(rand5) {
+  let value;
+  do {
+    value = rand5();
+  } while (value > 3);
+  return value + 4;
+}
+```
 
 </details>
 
@@ -2612,7 +2075,17 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Assume a length-n array with distinct integers from 0 through n and exactly one missing. Sum the differences between expected indices and input values. With this range, the running total stays within safe integer bounds for JavaScript arrays. The solution takes O(n) time and O(1) auxiliary space.
+
+```javascript
+function findMissingNumber(numbers) {
+  let missing = numbers.length;
+  for (let i = 0; i < numbers.length; i++) {
+    missing += i - numbers[i];
+  }
+  return missing;
+}
+```
 
 </details>
 
@@ -2622,7 +2095,19 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Return indices of two distinct entries, or `null` if none exist. Look for the complement before saving the current index. This allows duplicates such as `[3, 3]` with target 6 without reusing one entry. Assume small enough integers for exact arithmetic. Under the usual hash-table model, this takes expected O(n) time and O(n) space.
+
+```javascript
+function twoSum(numbers, target) {
+  const indices = new Map();
+  for (let i = 0; i < numbers.length; i++) {
+    const complement = target - numbers[i];
+    if (indices.has(complement)) return [indices.get(complement), i];
+    indices.set(numbers[i], i);
+  }
+  return null;
+}
+```
 
 </details>
 
@@ -2632,24 +2117,26 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
+Track the two largest entries. Ties may occupy both positions, provided they come from different indices. This takes O(n) time and O(1) auxiliary space for finite numeric inputs.
+
 ```javascript
-function findLargestSum(arr) {
-  const [largest, secondLargest] = arr.reduce(
-    ([largest, secondLargest], currentValue) => {
-      if (currentValue > largest) {
-        return [currentValue, largest];
-      }
-      if (currentValue > secondLargest) {
-        return [largest, currentValue];
-      }
-      return [largest, secondLargest];
-    },
-    [Number.MIN_VALUE, Number.MIN_VALUE]
-  );
+function findLargestSum(numbers) {
+  if (numbers.length < 2) throw new RangeError("At least two numbers are required");
+
+  let largest = -Infinity;
+  let secondLargest = -Infinity;
+  for (const number of numbers) {
+    if (number > largest) {
+      secondLargest = largest;
+      largest = number;
+    } else if (number > secondLargest) {
+      secondLargest = number;
+    }
+  }
   return largest + secondLargest;
 }
 
-findLargestSum([7, 5, 3, -1, 4, 34, 8, 9, 6, 0]); // 43
+findLargestSum([-8, -2, -2]); // -4
 ```
 
 </details>
@@ -2660,7 +2147,20 @@ findLargestSum([7, 5, 3, -1, 4, 34, 8, 9, 6, 0]); // 43
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Use `text.includes(pattern)` for a case-sensitive match. The empty string is a substring of any string. If the exercise disallows built-ins, compare every possible starting offset. The worst case is O((n − m + 1) × m) time for a text of length n and a nonempty pattern of length m ≤ n. Mention that Knuth–Morris–Pratt achieves O(n + m) time by reusing information about matched prefixes.
+
+```javascript
+function containsSubstring(text, pattern) {
+  for (let start = 0; start <= text.length - pattern.length; start++) {
+    let offset = 0;
+    while (offset < pattern.length && text[start + offset] === pattern[offset]) {
+      offset++;
+    }
+    if (offset === pattern.length) return true;
+  }
+  return false;
+}
+```
 
 </details>
 
@@ -2670,7 +2170,39 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+Count each Unicode code point. At each step, choose one with a remaining count, recurse, and restore its count on return. This produces each distinct permutation once. The empty string has one permutation. With n distinct characters, materializing all results requires Θ(n × n!) output space.
+
+```javascript
+function permutations(text) {
+  const characters = [...text];
+  const counts = new Map();
+  for (const character of characters) {
+    counts.set(character, (counts.get(character) ?? 0) + 1);
+  }
+
+  const path = [];
+  const result = [];
+
+  function visit() {
+    if (path.length === characters.length) {
+      result.push(path.join(""));
+      return;
+    }
+
+    for (const [character, count] of counts) {
+      if (count === 0) continue;
+      counts.set(character, count - 1);
+      path.push(character);
+      visit();
+      path.pop();
+      counts.set(character, count);
+    }
+  }
+
+  visit();
+  return result;
+}
+```
 
 </details>
 
@@ -2680,11 +2212,81 @@ There's no answer here - yet! Suggest one by [creating a pull request 🙏](http
 <summary>Show Answer 💡</summary>
 <br>
 
-Group the promises into batches of 50 (for example) and recursively execute each batch until completion or error. If an error occurs you could either retry, with that batch, or throw an error to the client as timeouts and other server errors are likely to occur.
+Clarify whether the operations have already started. For 5,000 requests you control, pass an array of functions that start work when called. For example, each function could make one request and check its status. A fixed number of workers limits concurrent work and starts the next item as soon as a slot opens.
 
-**Don't forget!** If duplicate requests occur, you can simply memoize the function and safely return the same result to side-step the network request and improve performance.
+This version collects successes and failures in input order. To support cancellation, pass an abort signal through to the operations and stop taking new jobs when it is aborted. A concurrency limit caps simultaneous work. A requests-per-second limit requires separate pacing. Retry transient failures with bounded backoff when the operation is safe to repeat.
 
-There's no answer here - yet! Suggest one by [creating a pull request 🙏](https://github.com/danieldelcore/mega-interview-guide/pulls)
+```javascript
+async function runWithLimit(jobs, limit) {
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new RangeError("Concurrency limit must be a positive integer");
+  }
+
+  const results = new Array(jobs.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < jobs.length) {
+      const index = nextIndex++;
+      try {
+        const value = await jobs[index]();
+        results[index] = { status: "fulfilled", value };
+      } catch (reason) {
+        results[index] = { status: "rejected", reason };
+      }
+    }
+  }
+
+  const count = Math.min(limit, jobs.length);
+  await Promise.all(Array.from({ length: count }, () => worker()));
+  return results;
+}
+```
+
+</details>
+
+### How would you prevent a slow search response from replacing newer results?
+
+<details>
+<summary>Show Answer 💡</summary>
+<br>
+
+Use a request token to check whether a result still belongs to the latest search, and use an abort signal to stop obsolete work where supported. Keep the controller scoped to one search UI. Call the returned function with an empty query when clearing the field.
+
+```javascript
+function createSearch({ fetchResults, render }) {
+  let active = null;
+
+  return async function search(query) {
+    active?.abort();
+    active = null;
+    if (!query) {
+      render({ status: "idle" });
+      return;
+    }
+
+    const request = new AbortController();
+    active = request;
+    render({ status: "loading", query });
+
+    let items;
+    try {
+      items = await fetchResults(query, { signal: request.signal });
+    } catch (error) {
+      if (active === request) {
+        render({ status: "error", query, error });
+      }
+      return;
+    }
+
+    if (active === request) {
+      render({ status: "success", query, items });
+    }
+  };
+}
+```
+
+Use controlled promises to resolve the latest search first, then resolve or reject the older one. The visible state should keep the latest results even if the old operation ignores cancellation. Also test an active request failure and clearing the query while a request is in flight. For a component with a teardown lifecycle, also expose a cleanup function that aborts and invalidates without rendering.
 
 </details>
 
