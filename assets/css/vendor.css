@@ -1,0 +1,173 @@
+/* trousers-css:packages/components/collapsible/index.ts */
+.tr-Collapsible-b2325007c9d90ae38f95 {
+  border: var(--shape-border-thin) solid var(--color-border);
+  border-radius: var(--shape-radius-m);
+  background-color: var(--color-surface);
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 {
+  border: 0;
+  background-color: transparent;
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 > summary {
+  border-radius: var(--shape-radius-s);
+  color: inherit;
+  font-weight: inherit;
+  padding: var(--spacing-inset-xxs) var(--spacing-inset-xs);
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 > div {
+  padding: var(--spacing-inset-xxs) var(--spacing-inset-xs);
+  padding-inline-start: var(--spacing-inset-m);
+}
+.tr-CollapsibleTrigger-ff41f118ebfa6c21cebf {
+  color: var(--color-text-heading);
+  font-weight: var(--typography-weight-heading);
+  cursor: pointer;
+  padding: var(--spacing-inset-s);
+}
+.tr-CollapsibleTrigger-ff41f118ebfa6c21cebf:hover {
+  background-color: var(--color-surface-subtle);
+}
+.tr-CollapsibleTrigger-ff41f118ebfa6c21cebf:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.tr-CollapsibleContent-61b371c708806c3d4cfd {
+  padding: var(--spacing-inset-xs) var(--spacing-inset-s) var(--spacing-inset-s);
+}
+/*# sourceMappingURL=index.css.map */
+
+/* trousers-css:packages/elements/divider/Divider.tsx */
+.tr-1e5106877b6d70543ea0 {
+  margin: 0;
+  border: 0;
+  border-block-start: var(--shape-border-thin, 1px) solid var(--color-border, currentColor);
+}
+.tr-1e5106877b6d70543ea0-1 {
+  border-block-start: 0;
+  border-inline-start: var(--shape-border-thin, 1px) solid var(--color-border, currentColor);
+  align-self: stretch;
+  min-block-size: 1em;
+}
+/*# sourceMappingURL=index.css.map */
+
+/* trousers-css:packages/layout/stack/Stack.tsx */
+.tr-f14c0a8ae1a6520e205d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+/*# sourceMappingURL=index.css.map */
+
+/* trousers-css:packages/elements/text/Text.tsx */
+.tr-a1198ea18cbeeab27c26 {
+  margin: 0;
+}
+.tr-a1198ea18cbeeab27c26-1 {
+  font-size: var(--typography-size);
+  line-height: var(--typography-line-height);
+}
+.tr-a1198ea18cbeeab27c26-2 {
+  font-size: var(--typography-size-small);
+  line-height: var(--typography-line-height-small);
+}
+/*# sourceMappingURL=index.css.map */
+
+/*
+
+github.com style (c) Vasily Polovnyov <vast@whiteants.net>
+
+*/
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  color: #333;
+  background: #f8f8f8;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #998;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #333;
+  font-weight: bold;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #008080;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #d14;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #900;
+  font-weight: bold;
+}
+
+.hljs-subst {
+  font-weight: normal;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #458;
+  font-weight: bold;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #000080;
+  font-weight: normal;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #009926;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #990073;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #0086b3;
+}
+
+.hljs-meta {
+  color: #999;
+  font-weight: bold;
+}
+
+.hljs-deletion {
+  background: #fdd;
+}
+
+.hljs-addition {
+  background: #dfd;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
