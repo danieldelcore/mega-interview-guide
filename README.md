@@ -188,6 +188,7 @@ Practice building a searchable list, paginated table, or accessible modal in a s
 - [NeetCode problem roadmap](https://neetcode.io/roadmap)
 - [Project Euler](https://projecteuler.net/)
 - [PracHub](https://prachub.com)
+- Mentaro interview questions: [JavaScript](https://github.com/mrZedov/mentaro-interview-questions/blob/main/javascript/README.md), [TypeScript](https://github.com/mrZedov/mentaro-interview-questions/blob/main/typescript/README.md) and [React](https://github.com/mrZedov/mentaro-interview-questions/blob/main/react/README.md)
 
 ## Videos
 
